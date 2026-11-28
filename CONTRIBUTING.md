@@ -18,8 +18,8 @@ pnpm exec playwright install chromium firefox webkit # once, for the browser tes
 ## Commands
 
 ```sh
-pnpm dev        # Vite + Tailwind v4 playground at http://localhost:5199 (and /navigation.html)
-pnpm dev:www    # landing page + docs (Start mode, MDX) at http://localhost:5200, running the
+pnpm dev        # Vite + Tailwind v4 playground at https://solid-route-progress.localhost (and /navigation.html)
+pnpm dev:www    # landing page + docs (Start mode, MDX) at https://www.solid-route-progress.localhost, running the
                 # package from src/
 pnpm lint       # oxlint, with eslint-plugin-solid loaded as a JS plugin
 pnpm format:check

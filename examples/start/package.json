@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "portless run --name start.solid-route-progress vite",
     "build": "vite build",
     "start": "node dist/server/node.js"
   },

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
+    "dev": "portless run --name www.solid-route-progress vite dev",
     "build": "vite build",
     "start": "vite serve",
     "typecheck": "tsc --noEmit"
