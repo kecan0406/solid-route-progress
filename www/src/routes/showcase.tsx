@@ -5,6 +5,7 @@ import { Footer } from '~/components/Footer'
 import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
 import { ShowcaseCard, ShowcaseSlot } from '~/components/ShowcaseCard'
+import { breadcrumbs, StructuredData } from '~/components/StructuredData'
 import { ADD_SITE, ADD_SITE_ISSUE, SHOWCASE } from '~/showcase'
 // the sample is the first real entry, so it cannot drift from the format
 import sample from '../../showcase/hackers-pub.json?raw'
@@ -23,6 +24,7 @@ export default function Showcase() {
         description="Sites and apps that show a route progress bar drawn by solid-route-progress."
         path="/showcase"
       />
+      <StructuredData graph={[breadcrumbs([{ name: 'Showcase', path: '/showcase' }])]} />
       <Header />
       <main class="flex flex-col gap-11 pt-6 pb-11">
         <div class="flex flex-col gap-3">

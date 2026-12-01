@@ -1,9 +1,7 @@
 import { For } from 'solid-js'
 import { LogoMark } from '~/components/landing/LogoMark'
+import { V1_SITE } from '~/docs'
 import { REPO } from '~/links'
-
-/** The 1.x line keeps its own site. */
-const V1_DOCS = 'https://solid-route-progress-v1.vercel.app/docs'
 
 const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
@@ -29,7 +27,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     links: [
       { label: 'Showcase', href: '/showcase' },
       { label: 'GitHub', href: REPO },
-      { label: '1.x docs ↗', href: V1_DOCS },
+      { label: '1.x docs ↗', href: `${V1_SITE}/docs` },
       // a file, not a route: `rel="external"` keeps the router's hands off it
       { label: 'llms.txt', href: '/llms.txt', external: true },
     ],

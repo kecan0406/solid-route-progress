@@ -2,8 +2,8 @@ import { Link, Meta, Title } from '@solidjs/meta'
 
 /**
  * The per-page head: title, description, canonical URL and their Open Graph twins. Render it once
- * per route; `@solidjs/meta` keys `<meta>` by content, so a second description would not replace
- * the first. The site-wide Open Graph tags (image, card type) live in `entry-server.tsx`.
+ * per route; `@solidjs/meta` keys `<meta>` by name or property, so a second `PageMeta` would
+ * replace this one's tags. The site-wide Open Graph tags (image, card type) live in `Document.tsx`.
  */
 export function PageMeta(props: { title: string; description: string; path: string }) {
   const url = () => `${__SP_SITE__}${props.path}`

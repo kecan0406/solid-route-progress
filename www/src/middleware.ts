@@ -1,13 +1,20 @@
 import type { StartMiddleware } from '@solidjs/vite-plugin'
 import files from 'virtual:llms'
+import { CRAWL } from '~/crawl'
 import { markdownPath } from '~/docs'
 
 /**
- * The docs for agents (see `llms.ts`): `/llms.txt`, `/llms-full.txt`, `/docs/<page>.md`, and the
- * page URL itself for a client that asks for `text/markdown` over `text/html`.
+ * The files for machines. Crawlers get `/robots.txt` and `/sitemap.xml` (`src/crawl.ts`); agents
+ * get the docs (`llms.ts`): `/llms.txt`, `/llms-full.txt`, `/docs/<page>.md`, and the page URL
+ * itself for a client that asks for `text/markdown` over `text/html`.
  */
-const llms: StartMiddleware = async (event, next) => {
+const machines: StartMiddleware = async (event, next) => {
   const path = new URL(event.request.url).pathname
+  const crawl = CRAWL[path]
+  if (crawl !== undefined) {
+    return new Response(crawl.body, { headers: { 'Content-Type': crawl.type } })
+  }
+
   const file = files[path]
   if (file !== undefined) {
     const page = path.endsWith('.md') ? path.slice(0, -'.md'.length) : undefined
@@ -23,7 +30,7 @@ const llms: StartMiddleware = async (event, next) => {
   return response
 }
 
-export default llms
+export default machines
 
 function respond(body: string, page: string | undefined) {
   const headers = new Headers({
