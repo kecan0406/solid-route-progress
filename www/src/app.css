@@ -32,14 +32,45 @@
   --brand-yarn: oklch(0.611 0.111 233.1);
 
   /* Every bar on the site follows the theme, exactly as /docs/styling says to set it. The
-     playground overrides it inline on the two bars it drives. */
+     landing's swatches override it inline on the bars they paint. */
   --sp-color: var(--primary);
+
+  /* The landing page's surfaces, all without chroma so the bar is the only light: the stage
+     behind the panels, the dark and the light panels, the demo window, and the text on each. */
+  --stage: oklch(0.11 0 0);
+  --panel: oklch(0.155 0 0);
+  --frame: oklch(0.19 0 0);
+  --paper: oklch(0.99 0 0);
+  --light: oklch(0.985 0 0);
+  --ink: oklch(0.145 0 0);
 }
 :root[data-theme='light'] {
   color-scheme: light;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+/* The landing is dark whatever the theme: while it is shown, the light-dark() tokens resolve dark,
+   so the neutral bar (`var(--primary)`) is white. The docs' ring is too faint on its panels
+   (about 2.2 : 1), so it gets a lighter one. */
+:root:has([data-landing]) {
+  color-scheme: dark;
+  --background: var(--stage);
+  --ring: oklch(0.708 0 0);
+}
+/* The landing's light panels. A light-dark() token resolves where it is declared (:root, dark),
+   not where it is used, so the panels set their scheme and ring outright. */
+.lo-paper {
+  color-scheme: light;
+  --ring: oklch(0.556 0 0);
+}
+/* A white bar would vanish over the landing's light panels, so the neutral one inverts what is under
+   it: white on the dark panels, black on the light ones. A hue reads on both as it is. The bar's
+   root is a stacking context, so the blend goes on the root, not on the bar inside it. */
+@media not (forced-colors: active) {
+  :root:has([data-landing]) .site-progress[data-neutral] {
+    mix-blend-mode: difference;
+  }
 }
 
 @theme inline {
@@ -54,6 +85,12 @@
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-stage: var(--stage);
+  --color-panel: var(--panel);
+  --color-frame: var(--frame);
+  --color-paper: var(--paper);
+  --color-light: var(--light);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -189,10 +226,68 @@
 .tk-prop {
   color: light-dark(oklch(0.42 0.06 264), oklch(0.8 0.05 264));
 }
-/* a value the playground just changed */
-.tk-chg {
-  color: var(--primary);
-  font-weight: 600;
+
+/* ---------- landing ---------- */
+/* Panels rise in once, coming into focus. */
+.lo-in {
+  animation: lo-in 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+@keyframes lo-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 8px;
+  }
+}
+/* A live value's heartbeat. */
+.lo-pulse {
+  animation: lo-pulse 1.6s linear infinite;
+}
+@keyframes lo-pulse {
+  50% {
+    opacity: 0.25;
+    scale: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lo-in,
+  .lo-pulse {
+    animation: none;
+  }
+}
+/* The glow recipe from /docs/styling, on whatever color the bar has. */
+.lo-glow::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  box-shadow:
+    0 0 10px var(--sp-color),
+    0 0 5px var(--sp-color);
+  transform: rotate(3deg) translateY(-4px);
+}
+/* A second, unpainted bar whose head carries a pool of light: it slides with the bar on the same
+   transitions, so the light always sits where the bar has got to. */
+.lo-cone {
+  background: none;
+}
+.lo-cone::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 980px;
+  height: 760px;
+  translate: -50% -42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklch, var(--sp-color) 16%, transparent),
+    color-mix(in oklch, var(--sp-color) 5%, transparent) 52%,
+    transparent
+  );
 }
 
 /* ---------- docs prose ---------- */
