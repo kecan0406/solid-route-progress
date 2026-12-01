@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite'
-import { DOCS, DOC_PAGES, INSTALL, markdownPath } from './src/docs.ts'
+import { DOCS, DOC_PAGES, INSTALL, markdownPath, V1_SITE } from './src/docs.ts'
 
 export interface Site {
   origin: string
@@ -107,6 +107,7 @@ function index(site: Site, link: (href: string) => string, [note, ...optional]: 
       `Peer dependencies: ${Object.entries(site.peers)
         .map(([name, range]) => `\`${name}\` ${range}`)
         .join(', ')} (the router one only for \`${site.name}/router\`).`,
+      `On Solid 1, SolidStart apps (\`@solidjs/start\` 2.2) included, install \`${site.name}@1\` instead; ${V1_SITE}/llms.txt indexes its docs.`,
       note,
     ].join('\n'),
     ...DOCS.map(({ group, pages }) =>

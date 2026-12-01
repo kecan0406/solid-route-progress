@@ -117,8 +117,8 @@ export function Hero(props: { demo: ProgressController }) {
             </span>
           </h1>
           <p class="lo-in mt-7 max-w-[560px] text-[20px] leading-[1.45] tracking-[-0.01em] text-light/70 [animation-delay:300ms]">
-            The loading drift is one long CSS transition. No JavaScript steps the bar forward, and
-            any stylesheet can theme it.
+            A route progress bar for SolidJS. Its drift is one long CSS transition: no JavaScript
+            steps it, and any stylesheet themes it.
           </p>
           <div class="lo-in mt-8 flex flex-wrap gap-3 [animation-delay:450ms]">
             <a

@@ -11,6 +11,8 @@ export default function Document(props: ParentProps) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* the docs as Markdown for agents (https://llmstxt.org, `llms.ts`) */}
+        <link rel="describedby" href="/llms.txt" />
         {/* Site-wide Open Graph; each route adds its title, description and URL (`PageMeta`). */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="solid-route-progress" />

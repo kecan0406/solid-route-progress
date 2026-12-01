@@ -4,8 +4,11 @@ import { createSignal, For, Show } from 'solid-js'
 import { CodeBlock } from '~/components/CodeBlock'
 import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
+import { breadcrumbs, type Crumb, StructuredData } from '~/components/StructuredData'
 import { DOC_PAGES, DOCS, markdownPath } from '~/docs'
 import { MDXProvider } from '~/mdx'
+
+const DOCS_CRUMB: Crumb = { name: 'Docs', path: '/docs' }
 
 /** Docs layout: sidebar + the MDX page. The router claims the plain links inside pages; code blocks get a copy button. */
 export default function Docs(props: RouteSectionProps) {
@@ -22,9 +25,17 @@ export default function Docs(props: RouteSectionProps) {
               description={page().description}
               path={page().href}
             />
-            {/* the Markdown twin and the llms.txt that indexes it (https://llmstxt.org) */}
+            <StructuredData
+              graph={[
+                breadcrumbs(
+                  page().href === DOCS_CRUMB.path
+                    ? [DOCS_CRUMB]
+                    : [DOCS_CRUMB, { name: page().title, path: page().href }],
+                ),
+              ]}
+            />
+            {/* the Markdown twin; `Document.tsx` links the llms.txt that indexes it */}
             <Link rel="alternate" type="text/markdown" href={markdownPath(page().href)} />
-            <Link rel="describedby" href="/llms.txt" />
           </>
         )}
       </Show>
@@ -58,10 +69,12 @@ export default function Docs(props: RouteSectionProps) {
             )}
           </For>
         </nav>
-        <article class="doc min-w-0 pb-16">
-          <Show when={current()}>{(page) => <PageActions href={page().href} />}</Show>
-          <MDXProvider components={{ pre: CodeBlock }}>{props.children}</MDXProvider>
-        </article>
+        <main class="min-w-0 pb-16">
+          <article class="doc">
+            <Show when={current()}>{(page) => <PageActions href={page().href} />}</Show>
+            <MDXProvider components={{ pre: CodeBlock }}>{props.children}</MDXProvider>
+          </article>
+        </main>
       </div>
     </div>
   )

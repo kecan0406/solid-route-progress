@@ -87,6 +87,9 @@ export const DOC_PAGES: DocPage[] = DOCS.flatMap((group) => group.pages)
 /** The Markdown copy of a page: `/docs` → `/docs.md`, `/docs/styling` → `/docs/styling.md`. */
 export const markdownPath = (href: string) => `${href}.md`
 
+/** The 1.x line's docs site, for Solid 1 apps (SolidStart ones included). */
+export const V1_SITE = 'https://solid-route-progress-v1.vercel.app'
+
 /** Every install command the site offers, in the order the switcher shows them. */
 export const INSTALL = [
   { manager: 'npm', command: 'npm i solid-route-progress' },
