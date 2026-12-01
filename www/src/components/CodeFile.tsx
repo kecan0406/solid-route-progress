@@ -3,7 +3,7 @@ import { Highlight, type Lang } from '~/highlight'
 
 /**
  * A code card: the file's name in a header (with an `action` beside it), then the highlighted
- * source. The landing's `CodeCard` and the showcase's entry sample share it.
+ * source. The showcase's entry sample uses it.
  */
 export function CodeFile(props: {
   file: string

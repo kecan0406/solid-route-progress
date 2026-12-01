@@ -1,40 +1,38 @@
-import { createProgress, useProgress } from 'solid-route-progress'
-import { CodeCard } from '~/components/CodeCard'
-import { Dock } from '~/components/Dock'
-import { Footer } from '~/components/Footer'
-import { Header } from '~/components/Header'
-import { Hero } from '~/components/Hero'
+import { createProgress } from 'solid-route-progress'
+import { Drift } from '~/components/landing/Drift'
+import { Hero } from '~/components/landing/Hero'
+import { Install } from '~/components/landing/Install'
+import { LandingFooter } from '~/components/landing/LandingFooter'
+import { Numbers } from '~/components/landing/Numbers'
+import { Playground } from '~/components/landing/Playground'
+import { WaysIn } from '~/components/landing/WaysIn'
 import { PageMeta } from '~/components/PageMeta'
-import { ShowcaseSection } from '~/components/ShowcaseSection'
-import { Simulator } from '~/components/Simulator'
-import { cfg } from '~/playground'
 
 export default function Landing() {
-  // The page's bar is the site-wide one; the demo card gets its own. Nothing fakes a load here:
-  // the site's bar only moves for real navigations and for what the demo card holds.
-  const pageCtl = useProgress()
-  const winCtl = createProgress({
-    get speed() {
-      return cfg.speed
-    },
-  })
+  // The demo's own controller: the window's bar, the stage's bars and the inspector follow it, and
+  // only the demo window holds it. The site's bar (App.tsx) is left to real navigations.
+  const demo = createProgress()
 
   return (
-    <div class="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-12">
+    // `data-landing` turns the page dark whatever the theme (app.css)
+    <div
+      data-landing=""
+      class="flex flex-col gap-2 bg-stage p-2 text-[16px] leading-[1.5] text-light md:gap-6 md:p-6"
+    >
       <PageMeta
         title="Progress, drawn in CSS · solid-route-progress"
         description="Web-native, CSS-driven route progress bar for SolidJS. The loading drift is one CSS transition, themeable from any stylesheet."
         path="/"
       />
-      <Header />
-      <main class="flex flex-col gap-8 pb-8">
-        <Hero />
-        <Simulator pageCtl={pageCtl} winCtl={winCtl} />
-        <Dock winCtl={winCtl} />
-        <CodeCard />
-        <ShowcaseSection />
+      <main class="flex flex-col gap-2 md:gap-6">
+        <Hero demo={demo} />
+        <Numbers />
+        <WaysIn />
+        <Playground />
+        <Drift />
+        <Install />
       </main>
-      <Footer />
+      <LandingFooter />
     </div>
   )
 }
