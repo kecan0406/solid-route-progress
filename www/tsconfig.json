@@ -20,5 +20,5 @@
       "solid-route-progress/navigation": ["../src/navigation.tsx"]
     }
   },
-  "include": ["src", "file-routes.d.ts", "vite.config.ts", "llms.ts", "showcase.ts"]
+  "include": ["src", "file-routes.d.ts", "vite.config.ts", "llms.ts", "showcase.ts", "toc.ts"]
 }

@@ -90,6 +90,19 @@ export const markdownPath = (href: string) => `${href}.md`
 /** The 1.x line's docs site, for Solid 1 apps (SolidStart ones included). */
 export const V1_SITE = 'https://solid-route-progress-v1.vercel.app'
 
+/** The 1.x twin of a page on this site: the same path for the pages both sites have, else its home. */
+export const v1Page = (pathname: string) => {
+  const path = pathname.replace(/\/$/, '')
+  const shared = path === '/showcase' || DOC_PAGES.some((page) => page.href === path)
+  return shared ? `${V1_SITE}${path}` : `${V1_SITE}/`
+}
+
+/** The page that follows `href` in reading order, and the one before it. */
+export const neighbors = (href: string) => {
+  const i = DOC_PAGES.findIndex((page) => page.href === href)
+  return { prev: DOC_PAGES[i - 1], next: i < 0 ? undefined : DOC_PAGES[i + 1] }
+}
+
 /** Every install command the site offers, in the order the switcher shows them. */
 export const INSTALL = [
   { manager: 'npm', command: 'npm i solid-route-progress' },

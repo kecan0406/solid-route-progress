@@ -10,6 +10,7 @@ import { defineConfig } from 'vite'
 import pkg from '../package.json' with { type: 'json' }
 import { llms, siteOf } from './llms'
 import { showcase } from './showcase.ts'
+import { checkToc, toc } from './toc.ts'
 import { codeTheme, dropBackground } from './src/code-theme'
 
 const src = (p: string) => new URL(`../src/${p}`, import.meta.url).pathname
@@ -35,6 +36,7 @@ export default defineConfig({
         remarkPlugins: [remarkGfm],
         rehypePlugins: [
           rehypeSlug,
+          checkToc,
           [rehypeShiki, { theme: codeTheme, transformers: [dropBackground] }],
         ],
       }),
@@ -42,6 +44,7 @@ export default defineConfig({
     tailwindcss(),
     llms(site),
     showcase(),
+    toc(),
     // Start mode: the entries are generated around `src/App.tsx`, in `src/Document.tsx`.
     // `extensions` also compiles the MDX pages and the `?pick=` route modules `fileRoutes` emits.
     solid({
