@@ -7,5 +7,5 @@
 
 - [ ] `pnpm format:check` and `pnpm check` pass
 - [ ] Tests cover the changed behavior
-- [ ] `README.md` and the matching page under `www/src/routes/docs/` are updated
+- [ ] `README.md` and the matching page under `www/src/routes/(site)/docs/` are updated
 - [ ] A changeset (`pnpm changeset`) if the published package changes
