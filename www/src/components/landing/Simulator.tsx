@@ -138,9 +138,9 @@ const BETWEEN_VISITS = 2000
 
 /**
  * A small app in a browser window. Its routes resolve after a fake latency, and every load holds
- * the demo's controller, so the window's bar and the hero's bars show it. It plays by itself
- * while `stage` (else the window) is on screen; the first route the visitor picks hands it over
- * for good.
+ * the demo's controller, so the window's bar, the bar across the top of the screen and the hero's
+ * light show it. It plays by itself while `stage` (else the window) is on screen; the first route
+ * the visitor picks hands it over for good.
  */
 export function Simulator(props: {
   demo: ProgressController

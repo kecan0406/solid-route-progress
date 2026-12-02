@@ -17,8 +17,9 @@ const LINE = __SP_VERSION__.split('.').slice(0, 2).join('.')
 const decimal = (value: number) => String(Number(value.toFixed(2)))
 
 /**
- * The dark stage. Its bars, the light under them and the underline all follow the demo's
- * controller, which the window below drives; the inspector prints what that controller writes.
+ * The dark stage. The bar across the top of the screen, the light it throws on the stage and the
+ * underline all follow the demo's controller, which the window below drives; the inspector prints
+ * what that controller writes.
  */
 export function Hero(props: { demo: ProgressController }) {
   const [copied, copy] = createCopy()
@@ -44,13 +45,8 @@ export function Hero(props: { demo: ProgressController }) {
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-light/12 to-transparent"
       />
-      <Progress
-        controller={props.demo}
-        aria-hidden="true"
-        busyAttribute={false}
-        class="absolute z-[3]"
-        style={barStyle()}
-      >
+      {/* the bar itself sits where a route progress bar does: fixed to the top of the screen */}
+      <Progress controller={props.demo} aria-hidden="true" busyAttribute={false} style={barStyle()}>
         <Bar class="lo-glow" />
       </Progress>
 
