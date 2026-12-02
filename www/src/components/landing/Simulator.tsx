@@ -132,9 +132,10 @@ const byPath = (path: Route) => ROUTES.find((route) => route.path === path)!
  * so the bar is up long enough to see the crawl.
  */
 const AUTOPLAY: Route[] = ['/album/117', '/checkout']
-/** Milliseconds from the page settling to the first visit, and between one landing and the next. */
-const FIRST_VISIT = 1400
+/** Milliseconds between one landing and the next. The first visit starts as soon as the stage shows. */
 const BETWEEN_VISITS = 2000
+/** How often a waiting visit checks again whether the stage is back on screen. */
+const RECHECK = 250
 
 /**
  * A small app in a browser window. Its routes resolve after a fake latency, and every load holds
@@ -181,7 +182,7 @@ export function Simulator(props: {
   const play = (ms: number) => {
     clearTimeout(playTimer)
     playTimer = setTimeout(() => {
-      if (!onScreen || document.hidden) return play(ms)
+      if (!onScreen || document.hidden) return play(Math.max(ms, RECHECK))
       const route = AUTOPLAY[played++ % AUTOPLAY.length]!
       if (route === target()) return play(ms)
       navigate(route)
@@ -198,9 +199,10 @@ export function Simulator(props: {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     observer = new IntersectionObserver((entries) => {
       onScreen = entries.at(-1)!.isIntersecting
+      // the first visit starts the moment the stage shows: on arrival, for a hero in view
+      if (onScreen && playing && played === 0) play(0)
     })
     observer.observe(stage?.() ?? root!)
-    play(FIRST_VISIT)
   })
   onCleanup(() => {
     observer?.disconnect()

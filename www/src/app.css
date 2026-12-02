@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'solid-route-progress/style.css';
 
 /* ---------- theme tokens ---------- */
@@ -260,13 +259,13 @@
 }
 
 /* ---------- landing ---------- */
-/* Panels rise in once, coming into focus. */
+/* Panels rise in once, coming into focus. Never from transparent: the hero copy is the page's
+   largest paint, and an element at opacity 0 does not count until it fades in. */
 .lo-in {
   animation: lo-in 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 @keyframes lo-in {
   from {
-    opacity: 0;
     filter: blur(6px);
     translate: 0 8px;
   }
@@ -300,26 +299,76 @@
     0 0 5px var(--sp-color);
   transform: rotate(3deg) translateY(-4px);
 }
-/* A second, unpainted bar whose head carries a pool of light: it slides with the bar on the same
-   transitions, so the light always sits where the bar has got to. */
-.lo-cone {
+/*
+ * The light the bar throws: a second, unpainted bar, fixed to the top of the screen like the bar
+ * itself and sliding on the same transitions, so the light always sits where the bar has got to.
+ * It is lit the way an edge light reads: a hot spot right at the head, a soft pool around it that
+ * falls off in eased steps, and a faint wash under the lit length that gathers toward the head.
+ */
+.lo-lamp {
+  /* it comes up a little after the bar and goes out with it, never with a snap */
+  transition:
+    opacity 0.5s cubic-bezier(0.2, 0.7, 0.3, 1),
+    visibility 0s;
+}
+.lo-lamp[data-state='idle'] {
+  transition:
+    opacity 0.5s cubic-bezier(0.5, 0, 0.75, 0.6),
+    visibility 0s 0.5s;
+}
+/* park the light only once it is out, or it would slide back across the stage while fading */
+.lo-lamp[data-state='idle'] .sprogress-bar {
+  transition-delay: 0.5s;
+}
+.lo-light {
   background: none;
 }
-.lo-cone::after {
+.lo-light::before {
+  content: '';
+  position: absolute;
+  /* past the head, so the wash thins out beyond it instead of stopping at a hard edge */
+  inset: 0 -240px auto 0;
+  height: 240px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--sp-color) 8%, transparent),
+    color-mix(in oklch, var(--sp-color) 3.5%, transparent) 35%,
+    color-mix(in oklch, var(--sp-color) 1%, transparent) 70%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    oklch(0 0 0 / 0.5) calc(100% - 640px),
+    black calc(100% - 300px),
+    oklch(0 0 0 / 0.5) calc(100% - 170px),
+    transparent
+  );
+}
+.lo-light::after {
   content: '';
   position: absolute;
   top: 0;
   left: 100%;
-  width: 980px;
+  width: 1120px;
   height: 760px;
-  translate: -50% -42%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklch, var(--sp-color) 16%, transparent),
-    color-mix(in oklch, var(--sp-color) 5%, transparent) 52%,
-    transparent
-  );
+  translate: -50% -50%;
+  background:
+    radial-gradient(
+        closest-side,
+        color-mix(in oklch, var(--sp-color) 45%, transparent),
+        color-mix(in oklch, var(--sp-color) 16%, transparent) 45%,
+        transparent
+      )
+      center / 180px 70px no-repeat,
+    radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--sp-color) 15%, transparent),
+      color-mix(in oklch, var(--sp-color) 9%, transparent) 22%,
+      color-mix(in oklch, var(--sp-color) 4.5%, transparent) 48%,
+      color-mix(in oklch, var(--sp-color) 1.5%, transparent) 74%,
+      transparent
+    );
 }
 
 /* ---------- docs prose ---------- */

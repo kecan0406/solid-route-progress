@@ -1,6 +1,6 @@
 import { createRouter, intentPreload } from '@solidjs/router'
 import { fileRoutes } from '@solidjs/router/fs'
-import { Loading } from 'solid-js'
+import { Loading, onSettled } from 'solid-js'
 import { ProgressProvider } from 'solid-route-progress'
 import { RouteProgress } from 'solid-route-progress/router'
 import { pageRoutes } from 'virtual:file-routes'
@@ -10,6 +10,11 @@ import './app.css'
 const Router = createRouter({ routes: fileRoutes(pageRoutes), preloadLinks: intentPreload() })
 
 export default function App() {
+  // The rest of Pretendard, off the critical path (see `fonts.css` and `Document.tsx`).
+  onSettled(() => {
+    void import('./fonts.css')
+  })
+
   return (
     <Router>
       {(props) => (
