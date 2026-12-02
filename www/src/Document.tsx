@@ -19,19 +19,18 @@ export default function Document(props: ParentProps) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* the brand's files, all drawn from `brand.ts` by `scripts/brand.mjs` */}
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="oklch(1 0 0)" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="oklch(0.145 0 0)" media="(prefers-color-scheme: dark)" />
         {/* the docs as Markdown for agents (https://llmstxt.org, `llms.ts`) */}
         <link rel="describedby" href="/llms.txt" />
-        {/* Site-wide Open Graph; each route adds its title, description and URL (`PageMeta`). */}
+        {/* Site-wide Open Graph; each route adds its title, description, URL and card (`PageMeta`). */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="solid-route-progress" />
-        <meta property="og:image" content={`${__SP_SITE__}/og.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="solid-route-progress: Progress, drawn in CSS. A blue progress bar runs across the top."
-        />
         <meta name="twitter:card" content="summary_large_image" />
         {/* Pretendard is bundled, so no font CDN. Only its Latin subset is on the critical path. */}
         <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin="" />

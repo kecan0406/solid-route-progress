@@ -1,2 +1,1 @@
-<!-- The one place a color stays hex: favicons are rasterized outside the page, without its tokens. #737373 is oklch(0.556 0 0), the palette's mid neutral; it reads on light and dark browser chrome. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="13" width="28" height="6" rx="3" fill="#737373"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>rect{fill:#171717}@media (prefers-color-scheme:dark){rect{fill:#fafafa}}</style><rect x="2" y="13.307692307692308" height="5.384615384615384" rx="2.692307692307692" width="28" fill-opacity=".2"/><rect x="2" y="13.307692307692308" height="5.384615384615384" rx="2.692307692307692" width="19.040000000000003" /></svg>

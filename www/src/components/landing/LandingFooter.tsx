@@ -1,5 +1,5 @@
 import { For } from 'solid-js'
-import { LogoMark } from '~/components/landing/LogoMark'
+import { LogoMark } from '~/components/LogoMark'
 import { V1_SITE } from '~/docs'
 import { REPO } from '~/links'
 

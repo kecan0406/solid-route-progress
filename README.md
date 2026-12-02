@@ -7,7 +7,12 @@
 
 A route progress bar for [SolidJS](https://solidjs.com) 2: the thin loading bar along the top of the page while the next route loads. The loading drift is one CSS transition, so you theme and retime it from CSS.
 
-[![Progress, drawn in CSS](https://solid-route-progress.vercel.app/og.png)](https://solid-route-progress.vercel.app)
+<a href="https://solid-route-progress.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://solid-route-progress.vercel.app/brand/banner-dark.png">
+    <img alt="solid-route-progress: Progress, drawn in CSS. The mark, a bar two-thirds along its track, beside the name, under a progress bar." src="https://solid-route-progress.vercel.app/brand/banner-light.png">
+  </picture>
+</a>
 
 [Documentation](https://solid-route-progress.vercel.app/docs) · [Live demo](https://solid-route-progress.vercel.app) · [Example on StackBlitz](https://stackblitz.com/github/kecan0406/solid-route-progress/tree/main/examples/start?file=src/App.tsx)
 

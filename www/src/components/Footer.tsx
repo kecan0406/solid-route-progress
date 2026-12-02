@@ -1,3 +1,4 @@
+import { LogoMark } from '~/components/LogoMark'
 import { REPO } from '~/links'
 
 const LINK = 'underline underline-offset-4 hover:text-foreground'
@@ -7,6 +8,10 @@ export function Footer() {
   return (
     <footer class="page-container text-[13px] text-muted-foreground">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border py-6">
+        <a href="/" class="flex items-center gap-2 font-semibold text-foreground">
+          <LogoMark />
+          solid-route-progress
+        </a>
         <span>MIT</span>
         <a href="/docs" class={LINK}>
           Docs
