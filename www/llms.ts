@@ -28,7 +28,7 @@ export function siteOf(pkg: {
 
 export type Read = (url: URL) => Promise<string>
 
-const docsDir = new URL('./src/routes/docs/', import.meta.url)
+const docsDir = new URL('./src/routes/(site)/docs/', import.meta.url)
 
 /**
  * `virtual:llms`: the docs as Markdown for agents, after https://llmstxt.org — `/llms.txt` (the

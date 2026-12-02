@@ -49,7 +49,7 @@ export function Install() {
           )}
         </For>
       </div>
-      <div class="mt-24 grid w-full max-w-[986px] grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 text-left">
+      <div class="mt-24 grid w-full max-w-page grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 text-left">
         <Show when={SHOWCASE[0]}>
           {(entry) => (
             <a

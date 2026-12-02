@@ -71,7 +71,7 @@ page with `pnpm build:www`.
 - Add or update tests in `test/` for the behavior you change. They run in jsdom, in an SSR
   environment, against pages the server rendered and the client hydrates, and in real Chromium,
   Firefox, and WebKit.
-- When behavior changes, update the matching page under `www/src/routes/docs/`, and `README.md` if
+- When behavior changes, update the matching page under `www/src/routes/(site)/docs/`, and `README.md` if
   it mentions that behavior. A new page also needs an entry in `www/src/docs.ts`, which feeds the
   sidebar and `llms.txt`.
 - If your change affects the published package, run `pnpm changeset` and describe it for the release

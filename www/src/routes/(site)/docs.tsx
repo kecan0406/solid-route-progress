@@ -4,13 +4,12 @@ import type { JSX } from '@solidjs/web'
 import { createEffect, createSignal, For, onFlush, onSettled, Show } from 'solid-js'
 import toc from 'virtual:doc-toc'
 import { CodeBlock } from '~/components/CodeBlock'
-import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
 import { breadcrumbs, type Crumb, StructuredData } from '~/components/StructuredData'
 import { DOC_PAGES, DOCS, type DocPage, markdownPath, neighbors } from '~/docs'
 import { REPO } from '~/links'
 import { MDXProvider } from '~/mdx'
-import type { Heading } from '../../toc'
+import type { Heading } from '../../../toc'
 
 const DOCS_CRUMB: Crumb = { name: 'Docs', path: '/docs' }
 
@@ -18,7 +17,7 @@ const DOCS_CRUMB: Crumb = { name: 'Docs', path: '/docs' }
 const SPY_LINE = 120
 
 /**
- * Docs layout: the sidebar, with the current page's sections under it, and the MDX page. On
+ * Docs layout, inside the site shell: the sidebar, with the current page's sections under it, and the MDX page. On
  * narrow screens the sidebar folds into a menu pinned to the top. The router claims the plain
  * links inside pages; code blocks get a copy button, `##` headings a link to themselves.
  */
@@ -62,7 +61,7 @@ export default function Docs(props: RouteSectionProps) {
   }
 
   return (
-    <div class="mx-auto max-w-[1100px] px-5 md:px-10">
+    <>
       <Show when={current()}>
         {(page) => (
           <>
@@ -85,7 +84,6 @@ export default function Docs(props: RouteSectionProps) {
           </>
         )}
       </Show>
-      <Header />
       <DocsMenu
         open={menuOpen()}
         onToggle={() => setMenuOpen(!menuOpen())}
@@ -96,14 +94,14 @@ export default function Docs(props: RouteSectionProps) {
           <DocsNav page={current()} headings={headings()} section={section()} />
         </div>
       </DocsMenu>
-      <div class="grid gap-8 py-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12 lg:py-10">
+      <div class="grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
         <nav
           aria-label="Documentation"
           class="hidden lg:sticky lg:top-10 lg:block lg:max-h-[calc(100dvh-5rem)] lg:self-start lg:overflow-y-auto"
         >
           <DocsNav page={current()} headings={headings()} section={section()} />
         </nav>
-        <main class="min-w-0 pb-16">
+        <main class="min-w-0">
           <article class="doc">
             <Show when={current()}>{(page) => <PageActions href={page().href} />}</Show>
             <MDXProvider components={{ pre: CodeBlock, h2: SectionHeading }}>
@@ -113,7 +111,7 @@ export default function Docs(props: RouteSectionProps) {
           <Show when={current()}>{(page) => <PageFooter page={page()} />}</Show>
         </main>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -201,7 +199,7 @@ function DocsMenu(props: {
   return (
     <div
       ref={bar}
-      class="sticky top-0 z-20 -mx-5 border-y border-border bg-background px-5 md:-mx-10 md:px-10 lg:hidden"
+      class="sticky top-0 z-20 -mx-(--gutter) -mt-6 mb-6 border-y border-border bg-background px-(--gutter) lg:hidden"
     >
       <button
         type="button"
@@ -249,7 +247,7 @@ function DocsMenu(props: {
         id="docs-menu"
         aria-label="Documentation"
         hidden={!props.open}
-        class="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-border bg-background px-5 pt-2 pb-5 shadow-lg md:px-10"
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-border bg-background px-(--gutter) pt-2 pb-5 shadow-lg"
       >
         {props.children}
       </nav>
@@ -297,7 +295,7 @@ function PageFooter(props: { page: DocPage }) {
         </Show>
       </nav>
       <a
-        href={`${REPO}/edit/main/www/src/routes/docs/${props.page.file}.mdx`}
+        href={`${REPO}/edit/main/www/src/routes/(site)/docs/${props.page.file}.mdx`}
         class="mt-6 inline-block text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
       >
         Edit this page on GitHub

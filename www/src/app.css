@@ -98,6 +98,38 @@
   --font-sans: 'Pretendard Variable', sans-serif;
 }
 
+/* ---------- layout ---------- */
+/*
+ * One rail for every route. The landing's panels and the site shell (`routes/(site).tsx`) center
+ * their content on `--container-page`, so the logo and the first column sit at the same x on every
+ * page, and page titles share one type step. Widths and gutters live here, not in route files.
+ */
+@theme {
+  --container-page: 61.625rem; /* 986px: the landing canvas's content width */
+  --text-title: 34px;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 600;
+  --text-heading: 21px;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 600;
+}
+:root {
+  --gutter: 1.25rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+/* The shell's rail: the page width plus a gutter on each side, centered. */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 @layer base {
   body {
     background: var(--background);
@@ -298,18 +330,13 @@
   }
   .doc h1 {
     margin: 0 0 14px;
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    @apply text-title;
   }
   .doc h2 {
     margin: 40px 0 12px;
     padding-top: 22px;
     border-top: 1px solid var(--border);
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    @apply text-heading;
   }
   /* clear the docs menu pinned to the top on narrow screens */
   .doc :is(h2, h3)[id] {

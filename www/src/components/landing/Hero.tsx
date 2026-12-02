@@ -54,7 +54,7 @@ export function Hero(props: { demo: ProgressController }) {
         <Bar class="lo-glow" />
       </Progress>
 
-      <header class="relative z-[4] flex h-[82px] w-full max-w-[986px] items-center gap-3">
+      <header class="relative z-[4] flex h-[82px] w-full max-w-page items-center gap-3">
         <a href="/" class="flex items-center gap-2.5 whitespace-nowrap">
           <LogoMark glow />
           <span class="text-[18px] font-semibold tracking-[-0.02em]">solid-route-progress</span>
@@ -85,7 +85,7 @@ export function Hero(props: { demo: ProgressController }) {
         </nav>
       </header>
 
-      <div class="relative mt-24 grid w-full max-w-[986px] grid-cols-[minmax(0,1fr)] items-end gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div class="relative mt-24 grid w-full max-w-page grid-cols-[minmax(0,1fr)] items-end gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <p class="lo-in inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[13px] tracking-[0.02em] whitespace-nowrap text-light/70">
             <span>solid-route-progress {LINE}</span>
@@ -172,7 +172,7 @@ export function Hero(props: { demo: ProgressController }) {
       <Simulator
         demo={props.demo}
         stage={() => stage}
-        class="lo-in relative mt-[72px] -mb-[170px] h-[580px] w-full max-w-[986px] [animation-delay:600ms]"
+        class="lo-in relative mt-[72px] -mb-[170px] h-[580px] w-full max-w-page [animation-delay:600ms]"
       />
     </section>
   )

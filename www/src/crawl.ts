@@ -1,14 +1,15 @@
 import routes from 'virtual:file-routes'
 
 /**
- * The pages search engines should index: every route with a fixed path, once. `/docs/` (the docs
- * index) folds into `/docs`, the canonical form, and the 404 catch-all has no fixed path.
+ * The pages search engines should index: every route with a fixed path, once. `(group)` segments
+ * (the `(site)` shell) add nothing to the URL, `/docs/` (the docs index) folds into `/docs`, the
+ * canonical form, and the 404 catch-all has no fixed path.
  */
 const PAGES = [
   ...new Set(
     routes
       .filter((route) => route.page && !/[*:]/.test(route.path))
-      .map((route) => route.path.replace(/(.)\/$/, '$1')),
+      .map((route) => route.path.replace(/\/\([^/]+\)/g, '').replace(/(.)\/$/, '$1') || '/'),
   ),
 ].sort()
 

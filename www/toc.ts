@@ -7,7 +7,7 @@ export interface Heading {
   text: string
 }
 
-const docsDir = new URL('./src/routes/docs/', import.meta.url)
+const docsDir = new URL('./src/routes/(site)/docs/', import.meta.url)
 
 /**
  * The `##` headings of an `.mdx` page, with the ids `rehype-slug` gives them: the heading's text
