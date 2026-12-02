@@ -286,24 +286,34 @@
     animation: none;
   }
 }
-/* The glow recipe from /docs/styling, on whatever color the bar has. */
+/* A lit bar: it glows along its length, tight then wide, with a small bloom 36px behind its head,
+   the same line light as `.lo-light` at the bar's own scale. No slanted peg past the head: on a
+   thin bar that reads as a stray stroke, and the light should never lead the bar. */
+.lo-glow {
+  box-shadow:
+    0 0 2px color-mix(in oklch, var(--sp-color) 70%, transparent),
+    0 0 8px color-mix(in oklch, var(--sp-color) 35%, transparent);
+}
 .lo-glow::after {
   content: '';
   position: absolute;
-  inset-inline-end: 0;
-  top: 0;
-  width: 100px;
-  height: 100%;
-  box-shadow:
-    0 0 10px var(--sp-color),
-    0 0 5px var(--sp-color);
-  transform: rotate(3deg) translateY(-4px);
+  top: 50%;
+  right: 36px;
+  width: 96px;
+  height: 12px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--sp-color) 55%, transparent);
+  filter: blur(8px);
 }
 /*
  * The light the bar throws: a second, unpainted bar, fixed to the top of the screen like the bar
  * itself and sliding on the same transitions, so the light always sits where the bar has got to.
- * It is lit the way an edge light reads: a hot spot right at the head, a soft pool around it that
- * falls off in eased steps, and a faint wash under the lit length that gathers toward the head.
+ *
+ * It is lit as a line light, not a spotlight. The lit length glows along itself through stacked
+ * box-shadows, tight and bright, then wide and faint, as a glow falls off. A bloom sits behind
+ * the head, so the light never runs ahead of the bar, and a broad pool spills down onto
+ * the stage. Every falloff is a blur, never gradient stops, so it has no rings or edges.
  */
 .lo-lamp {
   /* it comes up a little after the bar and goes out with it, never with a snap */
@@ -322,53 +332,38 @@
 }
 .lo-light {
   background: none;
+  box-shadow:
+    0 0 4px 0 color-mix(in oklch, var(--sp-color) 55%, transparent),
+    0 1px 14px 1px color-mix(in oklch, var(--sp-color) 26%, transparent),
+    0 6px 44px 6px color-mix(in oklch, var(--sp-color) 10%, transparent),
+    0 24px 120px 24px color-mix(in oklch, var(--sp-color) 4%, transparent);
 }
-.lo-light::before {
-  content: '';
-  position: absolute;
-  /* past the head, so the wash thins out beyond it instead of stopping at a hard edge */
-  inset: 0 -240px auto 0;
-  height: 240px;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--sp-color) 8%, transparent),
-    color-mix(in oklch, var(--sp-color) 3.5%, transparent) 35%,
-    color-mix(in oklch, var(--sp-color) 1%, transparent) 70%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    oklch(0 0 0 / 0.5) calc(100% - 640px),
-    black calc(100% - 300px),
-    oklch(0 0 0 / 0.5) calc(100% - 170px),
-    transparent
-  );
-}
+/* the bloom at the head: centered 80px behind the tip, so what spills past the head is only its
+   halo, and the brightest light lies along the bar */
 .lo-light::after {
   content: '';
   position: absolute;
   top: 0;
-  left: 100%;
-  width: 1120px;
-  height: 760px;
-  translate: -50% -50%;
-  background:
-    radial-gradient(
-        closest-side,
-        color-mix(in oklch, var(--sp-color) 45%, transparent),
-        color-mix(in oklch, var(--sp-color) 16%, transparent) 45%,
-        transparent
-      )
-      center / 180px 70px no-repeat,
-    radial-gradient(
-      closest-side,
-      color-mix(in oklch, var(--sp-color) 15%, transparent),
-      color-mix(in oklch, var(--sp-color) 9%, transparent) 22%,
-      color-mix(in oklch, var(--sp-color) 4.5%, transparent) 48%,
-      color-mix(in oklch, var(--sp-color) 1.5%, transparent) 74%,
-      transparent
-    );
+  right: 80px;
+  width: 280px;
+  height: 90px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--sp-color) 30%, transparent);
+  filter: blur(36px);
+}
+/* the pool: a wide, faint spill down the stage, centered behind the head */
+.lo-light::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  right: 120px;
+  width: 1100px;
+  height: 520px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--sp-color) 7%, transparent);
+  filter: blur(110px);
 }
 
 /* ---------- docs prose ---------- */

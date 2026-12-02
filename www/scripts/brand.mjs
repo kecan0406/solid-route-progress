@@ -69,13 +69,17 @@ const doc = (width, height, body, ground = 'oklch(0.11 0 0)') => /* html */ `<!d
 const mark = (scale, color = 'oklch(0.985 0 0)', glow = true) =>
   `<span style="position:relative;display:inline-block;flex:none;width:${MARK.width * scale}px;height:${MARK.height * scale}px;border-radius:999px;overflow:hidden;background:color-mix(in oklch, ${color} 16%, transparent)"><i style="position:absolute;inset:0 auto 0 0;width:${MARK.fill * 100}%;border-radius:999px;background:${color};${glow ? `box-shadow:0 0 ${4 * scale}px ${color}` : ''}"></i></span>`
 
-/** The screen's bar at `fill`, with the light it throws, as on the landing (`app.css` `.lo-light`). */
+/**
+ * The screen's bar at `fill` with the light it throws, lit as the landing lights it (`app.css`
+ * `.lo-light`): stacked glows along the lit length, a blurred bloom just behind the head, and a
+ * wide blurred pool below.
+ */
 const screenBar = (fill, { color = 'oklch(0.985 0 0)', light = 1 } = {}) => {
-  const at = `left:${fill * 100}%`
   const c = (alpha) => `color-mix(in oklch, ${color} ${alpha * light}%, transparent)`
-  return `<div style="position:absolute;top:0;${at};width:1300px;height:900px;translate:-50% -50%;background:radial-gradient(closest-side,${c(15)},${c(9)} 22%,${c(4.5)} 48%,${c(1.5)} 74%,transparent)"></div>
-<div style="position:absolute;top:0;${at};width:260px;height:100px;translate:-50% -50%;background:radial-gradient(closest-side,${c(45)},${c(16)} 45%,transparent)"></div>
-<div style="position:absolute;inset:0 auto auto 0;width:${fill * 100}%;height:6px;background:${color};box-shadow:0 0 18px ${c(70)}"></div>`
+  const head = `left:calc(${fill * 100}% - 80px)`
+  return `<div style="position:absolute;top:40px;left:calc(${fill * 100}% - 120px);width:1100px;height:520px;translate:-50% -50%;border-radius:50%;background:${c(7)};filter:blur(110px)"></div>
+<div style="position:absolute;top:0;${head};width:280px;height:90px;translate:-50% -50%;border-radius:50%;background:${c(30)};filter:blur(36px)"></div>
+<div style="position:absolute;inset:0 auto auto 0;width:${fill * 100}%;height:6px;background:${color};box-shadow:0 0 4px 0 ${c(55)},0 1px 14px 1px ${c(26)},0 6px 44px 6px ${c(10)},0 24px 120px 24px ${c(4)}"></div>`
 }
 
 /** A page's link card: the stage, the screen's bar, and a panel with the page on it. */
@@ -93,14 +97,17 @@ const card = (page, width = 1200, height = 630) =>
 </div>`,
   )
 
-/** The README's banner in the reader's scheme: the lockup and the line, under the screen's bar. */
+/**
+ * The README's banner in the reader's scheme: the lockup and the line, under the screen's bar. On
+ * paper the bar is ink, which throws no light, so it goes without one.
+ */
 const banner = (scheme) => {
   const dark = scheme === 'dark'
   const ink = dark ? 'oklch(0.985 0 0)' : 'oklch(0.145 0 0)'
   return doc(
     1280,
     320,
-    `${screenBar(0.62, { color: ink, light: dark ? 1 : 0.5 })}
+    `${screenBar(0.62, { color: ink, light: dark ? 1 : 0 })}
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 88px;color:${ink}">
   <div style="display:flex;align-items:center;gap:18px;font-size:34px;font-weight:600;letter-spacing:-0.02em">${mark(1.9, ink, dark)}solid-route-progress</div>
   <div style="margin-top:22px;font-size:58px;line-height:1.05;font-weight:600;letter-spacing:-0.045em">Progress, drawn in CSS.</div>
