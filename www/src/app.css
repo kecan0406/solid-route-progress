@@ -302,8 +302,11 @@
 /*
  * The light the bar throws: a second, unpainted bar, fixed to the top of the screen like the bar
  * itself and sliding on the same transitions, so the light always sits where the bar has got to.
- * It is lit the way an edge light reads: a hot spot right at the head, a soft pool around it that
- * falls off in eased steps, and a faint wash under the lit length that gathers toward the head.
+ *
+ * It is lit as a line light, not a spotlight. The lit length glows along itself through stacked
+ * box-shadows, tight and bright, then wide and faint, as a glow falls off. A bloom sits just
+ * behind the head, so the light never runs ahead of the bar, and a broad pool spills down onto
+ * the stage. Every falloff is a blur, never gradient stops, so it has no rings or edges.
  */
 .lo-lamp {
   /* it comes up a little after the bar and goes out with it, never with a snap */
@@ -322,53 +325,37 @@
 }
 .lo-light {
   background: none;
+  box-shadow:
+    0 0 4px 0 color-mix(in oklch, var(--sp-color) 55%, transparent),
+    0 1px 14px 1px color-mix(in oklch, var(--sp-color) 26%, transparent),
+    0 6px 44px 6px color-mix(in oklch, var(--sp-color) 10%, transparent),
+    0 24px 120px 24px color-mix(in oklch, var(--sp-color) 4%, transparent);
 }
-.lo-light::before {
-  content: '';
-  position: absolute;
-  /* past the head, so the wash thins out beyond it instead of stopping at a hard edge */
-  inset: 0 -240px auto 0;
-  height: 240px;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--sp-color) 8%, transparent),
-    color-mix(in oklch, var(--sp-color) 3.5%, transparent) 35%,
-    color-mix(in oklch, var(--sp-color) 1%, transparent) 70%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    oklch(0 0 0 / 0.5) calc(100% - 640px),
-    black calc(100% - 300px),
-    oklch(0 0 0 / 0.5) calc(100% - 170px),
-    transparent
-  );
-}
+/* the bloom at the head: centered 40px behind the tip, brightest where the bar is */
 .lo-light::after {
   content: '';
   position: absolute;
   top: 0;
-  left: 100%;
-  width: 1120px;
-  height: 760px;
-  translate: -50% -50%;
-  background:
-    radial-gradient(
-        closest-side,
-        color-mix(in oklch, var(--sp-color) 45%, transparent),
-        color-mix(in oklch, var(--sp-color) 16%, transparent) 45%,
-        transparent
-      )
-      center / 180px 70px no-repeat,
-    radial-gradient(
-      closest-side,
-      color-mix(in oklch, var(--sp-color) 15%, transparent),
-      color-mix(in oklch, var(--sp-color) 9%, transparent) 22%,
-      color-mix(in oklch, var(--sp-color) 4.5%, transparent) 48%,
-      color-mix(in oklch, var(--sp-color) 1.5%, transparent) 74%,
-      transparent
-    );
+  right: 40px;
+  width: 280px;
+  height: 90px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--sp-color) 30%, transparent);
+  filter: blur(36px);
+}
+/* the pool: a wide, faint spill down the stage, centered behind the head */
+.lo-light::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  right: 120px;
+  width: 1100px;
+  height: 520px;
+  translate: 50% -50%;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--sp-color) 7%, transparent);
+  filter: blur(110px);
 }
 
 /* ---------- docs prose ---------- */
