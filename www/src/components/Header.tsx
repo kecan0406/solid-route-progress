@@ -1,5 +1,6 @@
-import { A } from '@solidjs/router'
+import { A, useLocation } from '@solidjs/router'
 import { createSignal, onMount, Show } from 'solid-js'
+import { latestPage } from '~/docs'
 import { REPO } from '~/links'
 
 const LINK =
@@ -11,6 +12,7 @@ const effectiveDark = () =>
     : !window.matchMedia('(prefers-color-scheme: light)').matches
 
 export function Header() {
+  const location = useLocation()
   const [dark, setDark] = createSignal(true)
   onMount(() => setDark(effectiveDark()))
 
@@ -28,15 +30,13 @@ export function Header() {
   return (
     <>
       <p class="mt-3 rounded-lg border border-border bg-muted px-3 py-2 text-[13px] text-muted-foreground">
-        These are the docs for 1.x, the Solid 1 line, which gets bug and security fixes only. For
-        Solid 2, see the{' '}
+        You are reading the docs for 1.x, the Solid 1 line, which gets bug and security fixes only.{' '}
         <a
-          href="https://solid-route-progress.vercel.app"
-          class="font-medium text-foreground underline"
+          href={latestPage(location.pathname)}
+          class="font-medium whitespace-nowrap text-foreground underline"
         >
-          2.x docs
+          This page for Solid 2 (2.x) →
         </a>
-        .
       </p>
       <header class="flex flex-wrap items-center gap-x-3.5 gap-y-1 py-3">
         <A href="/" class="flex items-center gap-2.5 whitespace-nowrap">

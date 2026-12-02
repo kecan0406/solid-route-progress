@@ -87,6 +87,16 @@ export const DOC_PAGES: DocPage[] = DOCS.flatMap((group) => group.pages)
 /** The Markdown copy of a page: `/docs` → `/docs.md`, `/docs/styling` → `/docs/styling.md`. */
 export const markdownPath = (href: string) => `${href}.md`
 
+/** The 2.x line's docs site, for Solid 2 apps. It serves the same paths as this one. */
+export const LATEST_SITE = 'https://solid-route-progress.vercel.app'
+
+/** The 2.x twin of a page on this site: the same path for the pages both sites have, else its home. */
+export const latestPage = (pathname: string) => {
+  const path = pathname.replace(/\/$/, '')
+  const shared = path === '/showcase' || DOC_PAGES.some((page) => page.href === path)
+  return shared ? `${LATEST_SITE}${path}` : `${LATEST_SITE}/`
+}
+
 /** Every install command the site offers, in the order the switcher shows them. */
 export const INSTALL = [
   { manager: 'npm', command: 'npm i solid-route-progress@1' },
