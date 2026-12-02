@@ -76,7 +76,7 @@ const mark = (scale, color = 'oklch(0.985 0 0)', glow = true) =>
  */
 const screenBar = (fill, { color = 'oklch(0.985 0 0)', light = 1 } = {}) => {
   const c = (alpha) => `color-mix(in oklch, ${color} ${alpha * light}%, transparent)`
-  const head = `left:calc(${fill * 100}% - 40px)`
+  const head = `left:calc(${fill * 100}% - 80px)`
   return `<div style="position:absolute;top:40px;left:calc(${fill * 100}% - 120px);width:1100px;height:520px;translate:-50% -50%;border-radius:50%;background:${c(7)};filter:blur(110px)"></div>
 <div style="position:absolute;top:0;${head};width:280px;height:90px;translate:-50% -50%;border-radius:50%;background:${c(30)};filter:blur(36px)"></div>
 <div style="position:absolute;inset:0 auto auto 0;width:${fill * 100}%;height:6px;background:${color};box-shadow:0 0 4px 0 ${c(55)},0 1px 14px 1px ${c(26)},0 6px 44px 6px ${c(10)},0 24px 120px 24px ${c(4)}"></div>`
