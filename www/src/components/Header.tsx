@@ -1,8 +1,10 @@
 import { useLocation } from '@solidjs/router'
 import { createSignal, onSettled, Show } from 'solid-js'
+import { MARKS } from '~/brands'
+import { BrandIcon } from '~/components/Icons'
 import { LogoMark } from '~/components/LogoMark'
 import { v1Page } from '~/docs'
-import { REPO } from '~/links'
+import { NPM, REPO } from '~/links'
 
 const LINK =
   'rounded-lg px-3 py-2.5 text-[14px] font-medium text-muted-foreground hover:text-foreground'
@@ -43,8 +45,14 @@ export function Header() {
         <a href="/showcase" class={`${LINK} data-active:text-foreground`}>
           Showcase
         </a>
-        <a href={REPO} class={LINK}>
-          GitHub
+        {/* on phones the marks stand alone, their names left to screen readers */}
+        <a href={REPO} class={`${LINK} flex items-center gap-1.5`}>
+          <BrandIcon path={MARKS.github} />
+          <span class="max-sm:sr-only">GitHub</span>
+        </a>
+        <a href={NPM} class={`${LINK} flex items-center gap-1.5`}>
+          <BrandIcon path={MARKS.npm} size={16} />
+          <span class="max-sm:sr-only">npm</span>
         </a>
         <button
           type="button"
@@ -152,7 +160,11 @@ function VersionMenu() {
         </a>
         <hr class="my-1 border-border" />
         <a href={`${REPO}/blob/main/CHANGELOG.md`} class={MENU_ITEM}>
-          Changelog<span aria-hidden="true">↗</span>
+          <span class="flex items-center gap-2">
+            <BrandIcon path={MARKS.github} size={12} />
+            Changelog
+          </span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </details>

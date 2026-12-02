@@ -1,6 +1,8 @@
 import { For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
+import { MARKS } from '~/brands'
 import { CodeFile } from '~/components/CodeFile'
+import { BrandIcon } from '~/components/Icons'
 import { PageMeta } from '~/components/PageMeta'
 import { ShowcaseCard, ShowcaseSlot } from '~/components/ShowcaseCard'
 import { breadcrumbs, StructuredData } from '~/components/StructuredData'
@@ -51,16 +53,18 @@ export default function Showcase() {
               href={ADD_SITE}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg bg-primary px-4 py-2.5 text-[13.5px] font-semibold text-primary-foreground hover:brightness-110"
+              class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-[13.5px] font-semibold text-primary-foreground hover:brightness-110"
             >
+              <BrandIcon path={MARKS.github} />
               Add on GitHub ↗
             </a>
             <a
               href={ADD_SITE_ISSUE}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[13.5px] font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
+              <BrandIcon path={MARKS.github} size={13} />
               Prefer a form? Open an issue ↗
             </a>
           </div>

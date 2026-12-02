@@ -1,6 +1,7 @@
 import { For, onSettled, Show } from 'solid-js'
 import { createCopy } from '~/clipboard'
-import { CheckIcon } from '~/components/Icons'
+import { BRANDS } from '~/brands'
+import { BrandIcon, CheckIcon } from '~/components/Icons'
 import { INSTALL } from '~/docs'
 import { installCommand, manager, pickManager, restoreManager } from '~/install'
 import { SHOWCASE } from '~/showcase'
@@ -42,8 +43,9 @@ export function Install() {
               type="button"
               aria-pressed={manager() === install.manager ? 'true' : 'false'}
               onClick={() => pickManager(install.manager)}
-              class="h-8 cursor-pointer rounded-full px-3.5 text-ink/70 transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-paper"
+              class="flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-ink/70 transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-paper"
             >
+              <BrandIcon path={BRANDS[install.manager]!.path} size={13} />
               {install.manager}
             </button>
           )}

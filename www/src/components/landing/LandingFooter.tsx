@@ -1,9 +1,14 @@
-import { For } from 'solid-js'
+import { For, Show } from 'solid-js'
+import { MARKS } from '~/brands'
+import { BrandIcon } from '~/components/Icons'
 import { LogoMark } from '~/components/LogoMark'
 import { V1_SITE } from '~/docs'
-import { REPO } from '~/links'
+import { NPM, REPO } from '~/links'
 
-const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+const COLUMNS: {
+  title: string
+  links: { label: string; href: string; external?: boolean; mark?: string }[]
+}[] = [
   {
     title: 'Docs',
     links: [
@@ -26,7 +31,8 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     title: 'Project',
     links: [
       { label: 'Showcase', href: '/showcase' },
-      { label: 'GitHub', href: REPO },
+      { label: 'GitHub', href: REPO, mark: MARKS.github },
+      { label: 'npm', href: NPM, mark: MARKS.npm },
       { label: '1.x docs ↗', href: `${V1_SITE}/docs` },
       // a file, not a route: `rel="external"` keeps the router's hands off it
       { label: 'llms.txt', href: '/llms.txt', external: true },
@@ -52,8 +58,9 @@ export function LandingFooter() {
                       <a
                         href={link.href}
                         rel={link.external ? 'external' : undefined}
-                        class="transition-colors hover:text-light"
+                        class="inline-flex items-center gap-2 transition-colors hover:text-light"
                       >
+                        <Show when={link.mark}>{(mark) => <BrandIcon path={mark()} />}</Show>
                         {link.label}
                       </a>
                     </li>
