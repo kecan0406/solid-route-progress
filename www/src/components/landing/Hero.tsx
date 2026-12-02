@@ -4,7 +4,9 @@ import { createCopy } from '~/clipboard'
 import { CheckIcon, CopyIcon } from '~/components/Icons'
 import { LogoMark } from '~/components/LogoMark'
 import { Simulator } from '~/components/landing/Simulator'
-import { installCommand } from '~/install'
+import { installCommand, manager } from '~/install'
+import { BRANDS, MARKS } from '~/brands'
+import { BrandIcon } from '~/components/Icons'
 import { REPO } from '~/links'
 import { barStyle } from '~/playground'
 
@@ -68,7 +70,8 @@ export function Hero(props: { demo: ProgressController }) {
           <a class={NAV} href="/showcase">
             Showcase
           </a>
-          <a class={NAV} href={REPO}>
+          <a class={`${NAV} items-center gap-1.5 md:inline-flex`} href={REPO}>
+            <BrandIcon path={MARKS.github} />
             GitHub
           </a>
           {/* the hero repeats it right below, so the narrowest screens keep just the name */}
@@ -129,6 +132,7 @@ export function Hero(props: { demo: ProgressController }) {
               aria-label={`Copy ${installCommand()}`}
               class="inline-flex h-12 max-w-full cursor-pointer items-center gap-3 rounded-full bg-light/9 pr-5 pl-[22px] font-mono text-[15px] text-light transition-colors hover:bg-light/16"
             >
+              <BrandIcon path={BRANDS[manager()]!.path} class="text-light/70" />
               <span class="truncate">{installCommand()}</span>
               <Show when={copied()} fallback={<CopyIcon size={15} />}>
                 <CheckIcon size={15} />

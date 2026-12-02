@@ -34,3 +34,22 @@ export function CheckIcon(props: { size: number }) {
     </svg>
   )
 }
+
+/**
+ * A brand's mark (`brands.ts`), on Simple Icons' 24 grid in the text color. Decorative: the name
+ * always stands beside it.
+ */
+export function BrandIcon(props: { path: string; size?: number; class?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={props.size ?? 14}
+      height={props.size ?? 14}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class={['flex-none', props.class]}
+    >
+      <path d={props.path} />
+    </svg>
+  )
+}

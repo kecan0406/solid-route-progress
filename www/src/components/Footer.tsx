@@ -1,5 +1,7 @@
+import { MARKS } from '~/brands'
+import { BrandIcon } from '~/components/Icons'
 import { LogoMark } from '~/components/LogoMark'
-import { REPO } from '~/links'
+import { NPM, REPO } from '~/links'
 
 const LINK = 'underline underline-offset-4 hover:text-foreground'
 
@@ -19,8 +21,13 @@ export function Footer() {
         <a href="/showcase" class={LINK}>
           Showcase
         </a>
-        <a href={REPO} class={LINK}>
+        <a href={REPO} class={`${LINK} inline-flex items-center gap-1.5`}>
+          <BrandIcon path={MARKS.github} size={12} />
           GitHub
+        </a>
+        <a href={NPM} class={`${LINK} inline-flex items-center gap-1.5`}>
+          <BrandIcon path={MARKS.npm} size={13} />
+          npm
         </a>
         <a href="https://github.com/orioncactus/pretendard/blob/main/LICENSE" class={LINK}>
           Pretendard (OFL 1.1)

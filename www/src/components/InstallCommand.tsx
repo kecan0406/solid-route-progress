@@ -1,7 +1,7 @@
 import { For, onSettled, Show } from 'solid-js'
 import { BRANDS } from '~/brands'
 import { createCopy } from '~/clipboard'
-import { CheckIcon, CopyIcon } from '~/components/Icons'
+import { BrandIcon, CheckIcon, CopyIcon } from '~/components/Icons'
 import { INSTALL } from '~/docs'
 import { installCommand, manager, pickManager, restoreManager } from '~/install'
 
@@ -30,17 +30,14 @@ export function InstallCommand(props: { class?: string }) {
                 },
               ]}
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="11"
-                height="11"
-                aria-hidden="true"
-                fill={
-                  manager() === install.manager ? BRANDS[install.manager]!.color : 'currentColor'
-                }
+              <span
+                class="flex"
+                style={{
+                  color: manager() === install.manager ? BRANDS[install.manager]!.color : undefined,
+                }}
               >
-                <path d={BRANDS[install.manager]!.path} />
-              </svg>
+                <BrandIcon path={BRANDS[install.manager]!.path} size={11} />
+              </span>
               {install.manager}
             </button>
           )}

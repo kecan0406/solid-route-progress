@@ -3,7 +3,9 @@ import { useLocation, type RouteSectionProps } from '@solidjs/router'
 import type { JSX } from '@solidjs/web'
 import { createEffect, createSignal, For, onFlush, onSettled, Show } from 'solid-js'
 import toc from 'virtual:doc-toc'
+import { MARKS, markOf } from '~/brands'
 import { CodeBlock } from '~/components/CodeBlock'
+import { BrandIcon } from '~/components/Icons'
 import { PageMeta } from '~/components/PageMeta'
 import { breadcrumbs, type Crumb, StructuredData } from '~/components/StructuredData'
 import { DOC_PAGES, DOCS, type DocPage, markdownPath, neighbors } from '~/docs'
@@ -104,7 +106,7 @@ export default function Docs(props: RouteSectionProps) {
         <main class="min-w-0">
           <article class="doc">
             <Show when={current()}>{(page) => <PageActions href={page().href} />}</Show>
-            <MDXProvider components={{ pre: CodeBlock, h2: SectionHeading }}>
+            <MDXProvider components={{ pre: CodeBlock, h2: SectionHeading, a: DocLink }}>
               {props.children}
             </MDXProvider>
           </article>
@@ -255,6 +257,18 @@ function DocsMenu(props: {
   )
 }
 
+/** A link in a page; one to a site `brands.ts` knows (GitHub, npm, StackBlitz, ...) leads with its mark. */
+function DocLink(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...props}>
+      <Show when={typeof props.href === 'string' && markOf(props.href)}>
+        {(mark) => <BrandIcon path={mark()} size={13} class="mr-1 inline-block align-[-0.1em]" />}
+      </Show>
+      {props.children}
+    </a>
+  )
+}
+
 /** A `##` heading with a link to itself, shown on hover or focus. */
 function SectionHeading(props: JSX.HTMLAttributes<HTMLHeadingElement>) {
   return (
@@ -296,8 +310,9 @@ function PageFooter(props: { page: DocPage }) {
       </nav>
       <a
         href={`${REPO}/edit/main/www/src/routes/(site)/docs/${props.page.file}.mdx`}
-        class="mt-6 inline-block text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        class="mt-6 inline-flex items-center gap-1.5 text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
       >
+        <BrandIcon path={MARKS.github} size={13} />
         Edit this page on GitHub
       </a>
     </footer>
@@ -311,7 +326,7 @@ function PageActions(props: { href: string }) {
       `Read ${__SP_SITE__}${markdownPath(props.href)}, I want to ask questions about it.`,
     )
   const chats = () => [
-    { name: 'Claude', href: `https://claude.ai/new?q=${prompt()}` },
+    { name: 'Claude', href: `https://claude.ai/new?q=${prompt()}`, mark: MARKS.claude },
     { name: 'ChatGPT', href: `https://chatgpt.com/?hints=search&prompt=${prompt()}` },
   ]
 
@@ -326,6 +341,7 @@ function PageActions(props: { href: string }) {
             rel="noopener noreferrer"
             class={`${ACTION} text-muted-foreground no-underline hover:text-foreground`}
           >
+            <Show when={chat.mark}>{(mark) => <BrandIcon path={mark()} size={11} />}</Show>
             Open in {chat.name}
           </a>
         )}
@@ -335,7 +351,7 @@ function PageActions(props: { href: string }) {
 }
 
 const ACTION =
-  'rounded-md border border-border bg-muted px-2 py-1 font-mono text-[10.5px] font-medium'
+  'inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 font-mono text-[10.5px] font-medium'
 
 /** Copies the page as Markdown, for pasting into an assistant. */
 function CopyMarkdown(props: { href: string }) {
@@ -364,6 +380,7 @@ function CopyMarkdown(props: { href: string }) {
       onClick={copy}
       class={`${ACTION} ${copied() ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
     >
+      <BrandIcon path={MARKS.markdown} size={12} />
       {copied() ? 'copied' : 'Copy Markdown'}
     </button>
   )
