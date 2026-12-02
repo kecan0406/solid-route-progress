@@ -38,7 +38,7 @@ export function WaysIn() {
       aria-labelledby="ways-title"
       class="flex flex-col items-center rounded-3xl bg-panel px-5 pt-[120px] pb-[72px] ring-1 ring-light/6 ring-inset md:rounded-[32px] md:px-12"
     >
-      <div class="w-full max-w-[986px]">
+      <div class="w-full max-w-page">
         <h2
           id="ways-title"
           class="text-[40px] leading-[1.05] font-[550] tracking-[-0.05em] text-light/94 md:text-[72px]"

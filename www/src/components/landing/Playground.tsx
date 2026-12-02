@@ -17,7 +17,7 @@ export function Playground() {
       aria-labelledby="play-title"
       class="flex flex-col items-center rounded-3xl bg-paper lo-paper px-5 py-24 text-ink md:rounded-[32px] md:px-12"
     >
-      <div class="grid w-full max-w-[986px] items-center gap-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div class="grid w-full max-w-page items-center gap-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div>
           <h2
             id="play-title"

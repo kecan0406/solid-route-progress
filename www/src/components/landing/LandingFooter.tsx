@@ -40,7 +40,7 @@ const CREDIT = 'transition-colors hover:text-light'
 export function LandingFooter() {
   return (
     <footer class="flex flex-col items-center rounded-3xl bg-panel px-5 pt-16 pb-10 ring-1 ring-light/6 ring-inset md:rounded-[32px] md:px-12">
-      <div class="grid w-full max-w-[986px] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-8 text-[14.5px] font-[450]">
+      <div class="grid w-full max-w-page grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-8 text-[14.5px] font-[450]">
         <For each={COLUMNS}>
           {(column) => (
             <nav aria-label={column.title}>
@@ -64,7 +64,7 @@ export function LandingFooter() {
           )}
         </For>
       </div>
-      <div class="mt-14 flex w-full max-w-[986px] flex-wrap items-center gap-4 border-t border-light/8 pt-6 text-[13px] text-light/70">
+      <div class="mt-14 flex w-full max-w-page flex-wrap items-center gap-4 border-t border-light/8 pt-6 text-[13px] text-light/70">
         <span class="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-light">
           <LogoMark />
           solid-route-progress

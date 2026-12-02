@@ -38,7 +38,7 @@ export function Numbers() {
       aria-labelledby="numbers-title"
       class="flex flex-col items-center rounded-3xl bg-paper lo-paper px-5 py-24 text-ink md:rounded-[32px] md:px-12"
     >
-      <div class="w-full max-w-[986px]">
+      <div class="w-full max-w-page">
         <h2
           id="numbers-title"
           class="text-[40px] leading-[1.2] font-medium tracking-[-0.03em] text-ink/92"

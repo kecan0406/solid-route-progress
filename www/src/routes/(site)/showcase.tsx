@@ -1,14 +1,12 @@
 import { For } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { CodeFile } from '~/components/CodeFile'
-import { Footer } from '~/components/Footer'
-import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
 import { ShowcaseCard, ShowcaseSlot } from '~/components/ShowcaseCard'
 import { breadcrumbs, StructuredData } from '~/components/StructuredData'
 import { ADD_SITE, ADD_SITE_ISSUE, SHOWCASE } from '~/showcase'
 // the sample is the first real entry, so it cannot drift from the format
-import sample from '../../showcase/hackers-pub.json?raw'
+import sample from '../../../showcase/hackers-pub.json?raw'
 
 const Code = (props: { children: JSX.Element }) => (
   <code class="rounded-md border border-border bg-muted px-[5px] py-px font-mono text-[0.86em] text-foreground">
@@ -18,17 +16,16 @@ const Code = (props: { children: JSX.Element }) => (
 
 export default function Showcase() {
   return (
-    <div class="mx-auto max-w-[1040px] px-5 md:px-10">
+    <>
       <PageMeta
         title="Showcase · solid-route-progress"
         description="Sites and apps that show a route progress bar drawn by solid-route-progress."
         path="/showcase"
       />
       <StructuredData graph={[breadcrumbs([{ name: 'Showcase', path: '/showcase' }])]} />
-      <Header />
-      <main class="flex flex-col gap-11 pt-6 pb-11">
+      <main class="flex flex-col gap-11">
         <div class="flex flex-col gap-3">
-          <h1 class="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em]">Showcase</h1>
+          <h1 class="text-title">Showcase</h1>
           <p class="max-w-[52ch] text-[16px] text-muted-foreground">
             Sites that show a route progress bar drawn by solid-route-progress.
           </p>
@@ -42,7 +39,7 @@ export default function Showcase() {
           aria-labelledby="add-heading"
           class="flex flex-col gap-3 border-t border-border pt-[22px]"
         >
-          <h2 id="add-heading" class="text-[21px] font-semibold tracking-[-0.02em]">
+          <h2 id="add-heading" class="text-heading">
             Add your project
           </h2>
           <p class="max-w-[58ch] text-[15px] text-muted-foreground">
@@ -75,7 +72,6 @@ export default function Showcase() {
           </p>
         </section>
       </main>
-      <Footer />
-    </div>
+    </>
   )
 }
