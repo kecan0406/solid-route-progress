@@ -1,5 +1,6 @@
 import { useLocation } from '@solidjs/router'
 import { createSignal, onSettled, Show } from 'solid-js'
+import { LogoMark } from '~/components/LogoMark'
 import { v1Page } from '~/docs'
 import { REPO } from '~/links'
 
@@ -31,7 +32,7 @@ export function Header() {
   return (
     <header class="flex flex-wrap items-center gap-x-3.5 gap-y-1 py-3">
       <a href="/" class="flex items-center gap-2.5 whitespace-nowrap">
-        <span class="h-[5px] w-[26px] rounded-[3px] bg-primary" />
+        <LogoMark />
         <span class="text-[19px] font-semibold tracking-tight">solid-route-progress</span>
       </a>
       <VersionMenu />
