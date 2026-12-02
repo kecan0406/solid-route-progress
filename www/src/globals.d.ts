@@ -14,3 +14,9 @@ declare module 'virtual:llms' {
   const files: Record<string, string>
   export default files
 }
+
+declare module 'virtual:doc-toc' {
+  /** Each docs page's `##` headings, by its `href`. See `toc.ts`. */
+  const toc: Record<string, import('../toc').Heading[]>
+  export default toc
+}

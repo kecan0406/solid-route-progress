@@ -311,6 +311,26 @@
     font-weight: 600;
     letter-spacing: -0.02em;
   }
+  /* clear the docs menu pinned to the top on narrow screens */
+  .doc :is(h2, h3)[id] {
+    scroll-margin-top: 64px;
+  }
+  .doc h2 .section-link {
+    margin-left: 0.4em;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  .doc h2:hover .section-link,
+  .doc h2 .section-link:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .doc h2 .section-link {
+      opacity: 0.45;
+    }
+  }
   .doc h3 {
     margin: 26px 0 8px;
     font-size: 16px;

@@ -1,19 +1,65 @@
 import { Link } from '@solidjs/meta'
 import { useLocation, type RouteSectionProps } from '@solidjs/router'
-import { createSignal, For, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createEffect, createSignal, For, onFlush, onSettled, Show } from 'solid-js'
+import toc from 'virtual:doc-toc'
 import { CodeBlock } from '~/components/CodeBlock'
 import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
 import { breadcrumbs, type Crumb, StructuredData } from '~/components/StructuredData'
-import { DOC_PAGES, DOCS, markdownPath } from '~/docs'
+import { DOC_PAGES, DOCS, type DocPage, markdownPath, neighbors } from '~/docs'
+import { REPO } from '~/links'
 import { MDXProvider } from '~/mdx'
+import type { Heading } from '../../toc'
 
 const DOCS_CRUMB: Crumb = { name: 'Docs', path: '/docs' }
 
-/** Docs layout: sidebar + the MDX page. The router claims the plain links inside pages; code blocks get a copy button. */
+/** A section counts as read once its heading scrolls above this line, in px from the top. */
+const SPY_LINE = 120
+
+/**
+ * Docs layout: the sidebar, with the current page's sections under it, and the MDX page. On
+ * narrow screens the sidebar folds into a menu pinned to the top. The router claims the plain
+ * links inside pages; code blocks get a copy button, `##` headings a link to themselves.
+ */
 export default function Docs(props: RouteSectionProps) {
   const location = useLocation()
   const current = () => DOC_PAGES.find((page) => page.href === location.pathname.replace(/\/$/, ''))
+  const headings = () => toc[current()?.href ?? ''] ?? []
+  const [section, setSection] = createSignal<string>()
+  const [menuOpen, setMenuOpen] = createSignal(false)
+
+  // The section being read: the last heading above the line, or the last one at the page's end.
+  let frame = 0
+  const spy = () => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(() => {
+      const found = [...document.querySelectorAll<HTMLElement>('article h2[id]')]
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+      const read = atEnd
+        ? found.at(-1)
+        : found.findLast((heading) => heading.getBoundingClientRect().top <= SPY_LINE)
+      setSection(read?.id)
+    })
+  }
+  createEffect(
+    () => location.pathname,
+    () => spy(),
+  )
+  onSettled(() => {
+    addEventListener('scroll', spy, { passive: true })
+    addEventListener('resize', spy)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', spy)
+      removeEventListener('resize', spy)
+    }
+  })
+
+  // A pick closes the menu at once, even while the router holds the navigation's writes.
+  const closeOnPick = (event: MouseEvent) => {
+    if ((event.target as Element).closest('a')) onFlush(() => setMenuOpen(false))
+  }
 
   return (
     <div class="mx-auto max-w-[1100px] px-5 md:px-10">
@@ -40,43 +86,223 @@ export default function Docs(props: RouteSectionProps) {
         )}
       </Show>
       <Header />
-      <div class="grid gap-8 py-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12 lg:py-10">
+      <DocsMenu
+        open={menuOpen()}
+        onToggle={() => setMenuOpen(!menuOpen())}
+        onClose={() => setMenuOpen(false)}
+        page={current()}
+      >
+        <div onClick={closeOnPick}>
+          <DocsNav page={current()} headings={headings()} section={section()} />
+        </div>
+      </DocsMenu>
+      <div class="grid gap-8 py-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12 lg:py-10">
         <nav
           aria-label="Documentation"
-          class="flex gap-8 overflow-x-auto pb-2 lg:sticky lg:top-10 lg:block lg:self-start lg:pb-0"
+          class="hidden lg:sticky lg:top-10 lg:block lg:max-h-[calc(100dvh-5rem)] lg:self-start lg:overflow-y-auto"
         >
-          <For each={DOCS}>
-            {(group) => (
-              <div class="min-w-max lg:mb-7">
-                <p class="mb-2 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                  {group.group}
-                </p>
-                <ul class="flex gap-1 lg:block lg:space-y-0.5">
-                  <For each={group.pages}>
-                    {(page) => (
-                      <li>
-                        <a
-                          href={page.href}
-                          class="block rounded-lg px-2.5 py-1.5 text-[13.5px] text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
-                        >
-                          {page.title}
-                        </a>
-                      </li>
-                    )}
-                  </For>
-                </ul>
-              </div>
-            )}
-          </For>
+          <DocsNav page={current()} headings={headings()} section={section()} />
         </nav>
         <main class="min-w-0 pb-16">
           <article class="doc">
             <Show when={current()}>{(page) => <PageActions href={page().href} />}</Show>
-            <MDXProvider components={{ pre: CodeBlock }}>{props.children}</MDXProvider>
+            <MDXProvider components={{ pre: CodeBlock, h2: SectionHeading }}>
+              {props.children}
+            </MDXProvider>
           </article>
+          <Show when={current()}>{(page) => <PageFooter page={page()} />}</Show>
         </main>
       </div>
     </div>
+  )
+}
+
+const NAV_LINK =
+  'block rounded-lg px-2.5 py-1.5 text-[13.5px] text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground'
+
+/** The docs by group, with the current page's sections listed under it. */
+function DocsNav(props: { page?: DocPage; headings: Heading[]; section?: string }) {
+  return (
+    <For each={DOCS}>
+      {(group) => (
+        <div class="mb-6 last:mb-0 lg:mb-7">
+          <p class="mb-2 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+            {group.group}
+          </p>
+          <ul class="space-y-0.5">
+            <For each={group.pages}>
+              {(page) => (
+                <li>
+                  <a href={page.href} class={NAV_LINK}>
+                    {page.title}
+                  </a>
+                  <Show when={props.page?.href === page.href && props.headings.length > 0}>
+                    <ul
+                      aria-label="On this page"
+                      class="my-1 ml-2.5 space-y-px border-l border-border"
+                    >
+                      <For each={props.headings}>
+                        {(heading) => (
+                          <li>
+                            {/* `false` is authored, so the router keeps its `page` off these hash links */}
+                            <a
+                              href={`#${heading.id}`}
+                              aria-current={props.section === heading.id ? 'location' : 'false'}
+                              class="-ml-px block border-l border-transparent py-1 pr-2 pl-3 text-[12.5px] leading-snug text-muted-foreground hover:text-foreground aria-[current=location]:border-foreground aria-[current=location]:text-foreground"
+                            >
+                              {heading.text}
+                            </a>
+                          </li>
+                        )}
+                      </For>
+                    </ul>
+                  </Show>
+                </li>
+              )}
+            </For>
+          </ul>
+        </div>
+      )}
+    </For>
+  )
+}
+
+/**
+ * Below `lg`, the sidebar is a menu pinned to the top: its button names the page, and it closes on
+ * a pick, a tap outside, or Escape.
+ */
+function DocsMenu(props: {
+  open: boolean
+  onToggle: () => void
+  onClose: () => void
+  page?: DocPage
+  children: JSX.Element
+}) {
+  let bar!: HTMLDivElement
+  const group = () => DOCS.find((group) => group.pages.includes(props.page!))?.group
+
+  onSettled(() => {
+    const close = (event: PointerEvent | KeyboardEvent) => {
+      if (
+        event instanceof KeyboardEvent
+          ? event.key === 'Escape'
+          : !bar.contains(event.target as Node)
+      )
+        props.onClose()
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', close)
+    }
+  })
+
+  return (
+    <div
+      ref={bar}
+      class="sticky top-0 z-20 -mx-5 border-y border-border bg-background px-5 md:-mx-10 md:px-10 lg:hidden"
+    >
+      <button
+        type="button"
+        aria-expanded={props.open ? 'true' : 'false'}
+        aria-controls="docs-menu"
+        onClick={() => props.onToggle()}
+        class="flex w-full items-center gap-2.5 py-3 text-left text-[13.5px]"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="flex-none text-muted-foreground"
+        >
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span class="min-w-0 truncate">
+          <Show when={group()} fallback={<span class="font-medium">Docs</span>}>
+            <span class="text-muted-foreground">{group()}</span>
+            <span class="mx-1.5 text-muted-foreground">›</span>
+            <span class="font-medium">{props.page!.title}</span>
+          </Show>
+        </span>
+        <svg
+          aria-hidden="true"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class={`ml-auto flex-none text-muted-foreground transition-transform ${props.open ? 'rotate-180' : ''}`}
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <nav
+        id="docs-menu"
+        aria-label="Documentation"
+        hidden={!props.open}
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-border bg-background px-5 pt-2 pb-5 shadow-lg md:px-10"
+      >
+        {props.children}
+      </nav>
+    </div>
+  )
+}
+
+/** A `##` heading with a link to itself, shown on hover or focus. */
+function SectionHeading(props: JSX.HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <h2 {...props}>
+      {props.children}
+      <a href={`#${props.id}`} aria-current="false" class="section-link">
+        <span aria-hidden="true">#</span>
+        <span class="sr-only">Link to this section</span>
+      </a>
+    </h2>
+  )
+}
+
+/** The previous and next page in reading order, and where to edit this one. */
+function PageFooter(props: { page: DocPage }) {
+  const pages = () => neighbors(props.page.href)
+  const CARD =
+    'flex flex-col gap-0.5 rounded-lg border border-border px-4 py-3 hover:border-muted-foreground/50 hover:bg-muted'
+
+  return (
+    <footer class="mt-14 border-t border-border pt-6">
+      <nav aria-label="Pages" class="grid gap-3 sm:grid-cols-2">
+        <Show when={pages().prev}>
+          {(prev) => (
+            <a href={prev().href} rel="prev" class={CARD}>
+              <span class="text-[12px] text-muted-foreground">← Previous</span>
+              <span class="text-[14.5px] font-medium">{prev().title}</span>
+            </a>
+          )}
+        </Show>
+        <Show when={pages().next}>
+          {(next) => (
+            <a href={next().href} rel="next" class={`${CARD} text-right sm:col-start-2`}>
+              <span class="text-[12px] text-muted-foreground">Next →</span>
+              <span class="text-[14.5px] font-medium">{next().title}</span>
+            </a>
+          )}
+        </Show>
+      </nav>
+      <a
+        href={`${REPO}/edit/main/www/src/routes/docs/${props.page.file}.mdx`}
+        class="mt-6 inline-block text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+      >
+        Edit this page on GitHub
+      </a>
+    </footer>
   )
 }
 
