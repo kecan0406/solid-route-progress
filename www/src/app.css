@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'solid-route-progress/style.css';
 
 /* ---------- theme tokens ---------- */
@@ -260,13 +259,13 @@
 }
 
 /* ---------- landing ---------- */
-/* Panels rise in once, coming into focus. */
+/* Panels rise in once, coming into focus. Never from transparent: the hero copy is the page's
+   largest paint, and an element at opacity 0 does not count until it fades in. */
 .lo-in {
   animation: lo-in 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 @keyframes lo-in {
   from {
-    opacity: 0;
     filter: blur(6px);
     translate: 0 8px;
   }

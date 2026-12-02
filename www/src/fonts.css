@@ -1,0 +1,6 @@
+/*
+ * Every Pretendard subset, loaded after the page settles (`App.tsx`). The critical path carries
+ * only the Latin subset (`Document.tsx`); the rest hold the odd symbol (`$`, `→`, `↗`, ...) on
+ * this English site, so their swap is a few glyphs, never the first paint.
+ */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';

@@ -14,8 +14,9 @@ const DESCRIPTION =
 
 export default function Landing() {
   // The demo's own controller: the window's bar, the stage's bars and the inspector follow it, and
-  // only the demo window holds it. The site's bar (App.tsx) is left to real navigations.
-  const demo = createProgress()
+  // only the demo window holds it. The site's bar (App.tsx) is left to real navigations. No reveal
+  // delay: the demo's first load starts on arrival, and its bar should be there with it.
+  const demo = createProgress({ delay: 0 })
 
   return (
     // `data-landing` turns the page dark whatever the theme (app.css)
