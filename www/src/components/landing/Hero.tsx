@@ -31,15 +31,15 @@ export function Hero(props: { demo: ProgressController }) {
       aria-labelledby="hero-title"
       class="relative flex flex-col items-center overflow-hidden rounded-3xl bg-panel px-5 ring-1 ring-light/6 ring-inset md:rounded-[32px] md:px-12"
     >
-      {/* the light the bar throws, under the copy so the text stays crisp */}
+      {/* the light the screen's bar throws, fixed with it but under the copy so the text stays crisp */}
       <Progress
         controller={props.demo}
         aria-hidden="true"
         busyAttribute={false}
-        class="absolute z-0"
+        class="lo-lamp z-0"
         style={barStyle()}
       >
-        <Bar class="lo-cone" />
+        <Bar class="lo-light" />
       </Progress>
       <div
         aria-hidden="true"
