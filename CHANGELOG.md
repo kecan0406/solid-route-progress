@@ -1,5 +1,11 @@
 # solid-route-progress
 
+## 1.1.2
+
+### Patch Changes
+
+- [#59](https://github.com/kecan0406/solid-route-progress/pull/59) [`cdc518c`](https://github.com/kecan0406/solid-route-progress/commit/cdc518c57a396817e0c7381f4b934f3dbfe64114) Thanks [@kecan0406](https://github.com/kecan0406)! - Point the development warnings and the package's docs links at the 1.x docs' new home, https://solid-route-progress.vercel.app/v1.
+
 ## 1.1.1
 
 ### Patch Changes
