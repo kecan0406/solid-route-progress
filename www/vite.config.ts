@@ -13,8 +13,11 @@ import { codeTheme, dropBackground } from './src/code-theme'
 
 const src = (p: string) => new URL(`../src/${p}`, import.meta.url).pathname
 const site = siteOf(pkg)
+// The site is served under its homepage's path, `/v1/`: the 2.x site proxies that path to this one.
+const base = `${new URL(pkg.homepage).pathname.replace(/\/$/, '')}/`
 
 export default defineConfig({
+  base,
   // `package.json` is the one place the site's version, origin and repository URL live.
   define: {
     __SP_VERSION__: JSON.stringify(pkg.version),
@@ -42,7 +45,16 @@ export default defineConfig({
     llms(site),
     showcase(),
     solidStart({ extensions: ['mdx'], middleware: 'src/middleware.ts' }),
-    nitro(),
+    nitro({
+      baseURL: base,
+      // Nitro (3.0.260610-beta) writes Vercel's immutable-cache route for the hashed client assets
+      // without the base, as `/_build/assets/(.*)`, so it never matches; this one does.
+      routeRules: {
+        [`${base}_build/assets/**`]: {
+          headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+        },
+      },
+    }),
   ],
   resolve: {
     alias: {

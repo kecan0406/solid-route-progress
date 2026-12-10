@@ -1,14 +1,22 @@
 import { createMiddleware } from '@solidjs/start/middleware'
 import files from 'virtual:llms'
+import { SITEMAP } from '~/crawl'
 import { markdownPath } from '~/docs'
+import { sitePath } from '~/links'
 
 /**
- * The docs for agents (see `llms.ts`): `/llms.txt`, `/llms-full.txt`, `/docs/<page>.md`, and the
- * page URL itself for a client that asks for `text/markdown` over `text/html`.
+ * The files for machines, at site paths (`sitePath`): `/sitemap.xml` (`src/crawl.ts`), and the docs
+ * for agents (see `llms.ts`): `/llms.txt`, `/llms-full.txt`, `/docs/<page>.md`, and the page URL
+ * itself for a client that asks for `text/markdown` over `text/html`.
  */
 export default createMiddleware([
   (event) => {
-    const path = event.url.pathname
+    const path = sitePath(event.url.pathname)
+    if (path === '/sitemap.xml') {
+      return new Response(SITEMAP, {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+      })
+    }
     const file = files[path]
     if (file !== undefined) {
       const page = path.endsWith('.md') ? path.slice(0, -'.md'.length) : undefined

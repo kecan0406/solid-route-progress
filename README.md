@@ -10,9 +10,9 @@ A route progress bar for [SolidJS](https://solidjs.com) and SolidStart: the thin
 > [!NOTE]
 > This is the 1.x line, for Solid 1. It gets bug and security fixes; new features land in 2.x, which supports Solid 2 and lives on [`main`](https://github.com/kecan0406/solid-route-progress).
 
-[![Progress, drawn in CSS](https://solid-route-progress-v1.vercel.app/og.png)](https://solid-route-progress-v1.vercel.app)
+[![Progress, drawn in CSS](https://solid-route-progress.vercel.app/v1/og.png)](https://solid-route-progress.vercel.app/v1)
 
-[Documentation](https://solid-route-progress-v1.vercel.app/docs) · [Live demo](https://solid-route-progress-v1.vercel.app) · [Example on StackBlitz](https://stackblitz.com/github/kecan0406/solid-route-progress/tree/v1/examples/solidstart?file=src/app.tsx)
+[Documentation](https://solid-route-progress.vercel.app/v1/docs) · [Live demo](https://solid-route-progress.vercel.app/v1) · [Example on StackBlitz](https://stackblitz.com/github/kecan0406/solid-route-progress/tree/v1/examples/solidstart?file=src/app.tsx)
 
 ## Why solid-route-progress?
 
@@ -38,7 +38,7 @@ bun add solid-route-progress@1
 deno add npm:solid-route-progress@1
 ```
 
-It needs `solid-js` 1.9 or a later 1.x, and `@solidjs/router` 0.15 or 1.x for the router integration; for Solid 2, use `solid-route-progress` 2.x. The bar draws in Chrome and Edge 111, Firefox 113 and Safari 15.4 or later; see [browser support](https://solid-route-progress-v1.vercel.app/docs/installation#browsers).
+It needs `solid-js` 1.9 or a later 1.x, and `@solidjs/router` 0.15 or 1.x for the router integration; for Solid 2, use `solid-route-progress` 2.x. The bar draws in Chrome and Edge 111, Firefox 113 and Safari 15.4 or later; see [browser support](https://solid-route-progress.vercel.app/v1/docs/installation#browsers).
 
 ## Usage
 
@@ -98,13 +98,13 @@ Without `@solidjs/router`, render `<NavigationProgress />` from `solid-route-pro
 
 | Page                                                                             | Covers                                                                             |
 | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [Quick start](https://solid-route-progress-v1.vercel.app/docs/quick-start)       | `@solidjs/router`, SolidStart, no router, and driving the bar yourself             |
-| [Styling](https://solid-route-progress-v1.vercel.app/docs/styling)               | custom properties, Tailwind utilities, state hooks, custom templates, recipes      |
-| [Controller](https://solid-route-progress-v1.vercel.app/docs/controller)         | `createProgress()` options, `start()`, `done()`, `set()`, `track()`, and the types |
-| [Components](https://solid-route-progress-v1.vercel.app/docs/components)         | `<Progress>`, `<ProgressProvider>`, `useProgress()`, `<Bar>`                       |
-| [Router integration](https://solid-route-progress-v1.vercel.app/docs/router)     | ignored links, navigations that leave the page, actions without a redirect         |
-| [Navigation API](https://solid-route-progress-v1.vercel.app/docs/navigation-api) | `<NavigationProgress>`, for apps without a router                                  |
-| [Examples](https://solid-route-progress-v1.vercel.app/docs/examples)             | live demos of each API                                                             |
+| [Quick start](https://solid-route-progress.vercel.app/v1/docs/quick-start)       | `@solidjs/router`, SolidStart, no router, and driving the bar yourself             |
+| [Styling](https://solid-route-progress.vercel.app/v1/docs/styling)               | custom properties, Tailwind utilities, state hooks, custom templates, recipes      |
+| [Controller](https://solid-route-progress.vercel.app/v1/docs/controller)         | `createProgress()` options, `start()`, `done()`, `set()`, `track()`, and the types |
+| [Components](https://solid-route-progress.vercel.app/v1/docs/components)         | `<Progress>`, `<ProgressProvider>`, `useProgress()`, `<Bar>`                       |
+| [Router integration](https://solid-route-progress.vercel.app/v1/docs/router)     | ignored links, navigations that leave the page, actions without a redirect         |
+| [Navigation API](https://solid-route-progress.vercel.app/v1/docs/navigation-api) | `<NavigationProgress>`, for apps without a router                                  |
+| [Examples](https://solid-route-progress.vercel.app/v1/docs/examples)             | live demos of each API                                                             |
 
 ### For AI coding assistants
 
@@ -114,7 +114,7 @@ The package ships these docs as Markdown for the installed version, in `node_mod
 Before using solid-route-progress, read node_modules/solid-route-progress/dist/docs/README.md.
 ```
 
-The site serves the same docs as [`llms.txt`](https://solid-route-progress-v1.vercel.app/llms.txt), [`llms-full.txt`](https://solid-route-progress-v1.vercel.app/llms-full.txt), and a `.md` copy of every page. There is also an [agent skill](skills/solid-route-progress/SKILL.md) for Claude Code, Codex, Cursor and other agents that read skills:
+The site serves the same docs as [`llms.txt`](https://solid-route-progress.vercel.app/v1/llms.txt), [`llms-full.txt`](https://solid-route-progress.vercel.app/v1/llms-full.txt), and a `.md` copy of every page. There is also an [agent skill](skills/solid-route-progress/SKILL.md) for Claude Code, Codex, Cursor and other agents that read skills:
 
 ```sh
 npx skills add kecan0406/solid-route-progress
@@ -128,8 +128,8 @@ npx skills add kecan0406/solid-route-progress
 | `trickleSpeed`, `easing`, `speed`                | `--sp-trickle-duration`, `--sp-trickle-easing`, `speed` / `--sp-speed`                                                                 |
 | `trickle: false`                                 | `trickleTo` equal to `--sp-start`: the bar reveals and waits for `set()` / `done()`                                                    |
 | `color`, `height`, `template`                    | `--sp-color`, `--sp-height`, children                                                                                                  |
-| `showSpinner`, `spinnerPosition`                 | the [spinner recipe](https://solid-route-progress-v1.vercel.app/docs/styling#spinner), placed with your own `top` / `inset-inline-end` |
-| `parent`                                         | render the bar [inside the container](https://solid-route-progress-v1.vercel.app/docs/styling#inside-a-container), `class="absolute"`  |
+| `showSpinner`, `spinnerPosition`                 | the [spinner recipe](https://solid-route-progress.vercel.app/v1/docs/styling#spinner), placed with your own `top` / `inset-inline-end` |
+| `parent`                                         | render the bar [inside the container](https://solid-route-progress.vercel.app/v1/docs/styling#inside-a-container), `class="absolute"`  |
 | `direction: 'rtl'`                               | automatic under `dir="rtl"`                                                                                                            |
 | `startPosition`, `delay`, `stopDelay`            | `set(n)`, `delay` (default 200 ms), `stopDelay`                                                                                        |
 | `shallowRouting`, `targetPreprocessor`           | `shallow`, `filter(to, from)`                                                                                                          |

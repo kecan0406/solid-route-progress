@@ -6,11 +6,13 @@ import { CodeBlock } from '~/components/CodeBlock'
 import { Header } from '~/components/Header'
 import { PageMeta } from '~/components/PageMeta'
 import { DOC_PAGES, DOCS, markdownPath } from '~/docs'
+import { served, sitePath } from '~/links'
 
 /** Docs layout: sidebar + the MDX page. Links inside pages go through the router, code blocks get a copy button. */
 export default function Docs(props: RouteSectionProps) {
   const location = useLocation()
-  const current = () => DOC_PAGES.find((page) => page.href === location.pathname.replace(/\/$/, ''))
+  const current = () =>
+    DOC_PAGES.find((page) => page.href === sitePath(location.pathname).replace(/(.)\/$/, '$1'))
 
   return (
     <div class="mx-auto max-w-[1100px] px-5 md:px-10">
@@ -23,8 +25,8 @@ export default function Docs(props: RouteSectionProps) {
               path={page().href}
             />
             {/* the Markdown twin and the llms.txt that indexes it (https://llmstxt.org) */}
-            <Link rel="alternate" type="text/markdown" href={markdownPath(page().href)} />
-            <Link rel="describedby" href="/llms.txt" />
+            <Link rel="alternate" type="text/markdown" href={served(markdownPath(page().href))} />
+            <Link rel="describedby" href={served('/llms.txt')} />
           </>
         )}
       </Show>
@@ -109,7 +111,7 @@ function CopyMarkdown(props: { href: string }) {
   const copy = async () => {
     // Safari only writes to the clipboard inside the click, so it gets the pending text, not the
     // fetched one. The page URL answers Markdown to this Accept header (`src/middleware.ts`).
-    const href = props.href
+    const href = served(props.href)
     const text = fetch(href, { headers: { Accept: 'text/markdown' } }).then(async (res) => {
       if (!res.ok) throw new Error(`${res.status} ${href}`)
       return new Blob([await res.text()], { type: 'text/plain' })
