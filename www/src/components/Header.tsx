@@ -153,10 +153,10 @@ function VersionMenu() {
         class="absolute top-full left-0 z-20 mt-1.5 flex w-56 flex-col rounded-lg border border-border bg-background p-1 text-[13px] text-muted-foreground shadow-lg"
       >
         <p class="flex items-baseline justify-between gap-4 px-2.5 py-1.5 font-medium text-foreground">
-          2.x · Solid 2<span class="font-mono text-[11px] text-muted-foreground">this site</span>
+          2.x · Solid 2<span class="font-mono text-[11px] text-muted-foreground">these docs</span>
         </p>
-        <a href={v1Page(location.pathname)} class={MENU_ITEM}>
-          1.x · Solid 1<span aria-hidden="true">↗</span>
+        <a href={v1Page(location.pathname)} rel="external" class={MENU_ITEM}>
+          1.x · Solid 1
         </a>
         <hr class="my-1 border-border" />
         <a href={`${REPO}/blob/main/CHANGELOG.md`} class={MENU_ITEM}>

@@ -25,6 +25,8 @@ export const CRAWL: Record<string, { type: string; body: string }> = {
       '',
       '# The docs as Markdown for agents: /llms.txt (index), /llms-full.txt (everything)',
       `Sitemap: ${__SP_SITE__}/sitemap.xml`,
+      // the 1.x docs (`/v1`, proxied from their own app) list their pages there
+      `Sitemap: ${__SP_SITE__}/v1/sitemap.xml`,
       '',
     ].join('\n'),
   },

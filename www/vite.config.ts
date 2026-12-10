@@ -15,6 +15,8 @@ import { codeTheme, dropBackground } from './src/code-theme'
 
 const src = (p: string) => new URL(`../src/${p}`, import.meta.url).pathname
 const site = siteOf(pkg)
+/** The `v1` branch's Vercel project, which `/v1` proxies to. */
+const V1_DEPLOYMENT = 'https://solid-route-progress-v1.vercel.app'
 
 export default defineConfig({
   // `package.json` is the one place the site's version, origin and repository URL live.
@@ -53,7 +55,14 @@ export default defineConfig({
       extensions: ['.mdx', '.tsx'],
     }),
     fileRoutes({ extensions: ['tsx', 'mdx'], types: true }),
-    nitro(),
+    // The 1.x docs are their own app on the `v1` branch, deployed apart and built under `/v1/`. The
+    // proxy serves them on this origin; on Vercel it becomes a CDN rewrite (no function hop).
+    nitro({
+      routeRules: {
+        '/v1': { proxy: `${V1_DEPLOYMENT}/v1` },
+        '/v1/**': { proxy: `${V1_DEPLOYMENT}/v1/**` },
+      },
+    }),
   ],
   // The site runs the package from source, so it always shows the code in this checkout.
   resolve: {
