@@ -1,4 +1,5 @@
 import { Show } from 'solid-js'
+import { served } from '~/links'
 import type { ShowcaseEntry } from '~/showcase'
 
 /**
@@ -11,7 +12,7 @@ export function SiteHeading(props: { entry: ShowcaseEntry; class: string; mark: 
       <Show when={props.entry.image}>
         {(src) => (
           <img
-            src={src()}
+            src={served(src())}
             alt=""
             loading="lazy"
             decoding="async"

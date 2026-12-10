@@ -1,4 +1,5 @@
 import { createHandler, StartServer } from '@solidjs/start/server'
+import { served } from '~/links'
 
 const THEME_INIT = `try{var t=localStorage.getItem('sp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`
 
@@ -9,7 +10,7 @@ export default createHandler(() => (
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          <link rel="icon" href={served('/favicon.svg')} type="image/svg+xml" />
           {/* Site-wide Open Graph; each route adds its title, description and URL (`PageMeta`). */}
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="solid-route-progress" />

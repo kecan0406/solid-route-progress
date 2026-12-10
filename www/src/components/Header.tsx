@@ -1,7 +1,7 @@
 import { A, useLocation } from '@solidjs/router'
 import { createSignal, onMount, Show } from 'solid-js'
 import { latestPage } from '~/docs'
-import { REPO } from '~/links'
+import { REPO, sitePath } from '~/links'
 
 const LINK =
   'rounded-lg px-3 py-2.5 text-[14px] font-medium text-muted-foreground hover:text-foreground'
@@ -32,7 +32,7 @@ export function Header() {
       <p class="mt-3 rounded-lg border border-border bg-muted px-3 py-2 text-[13px] text-muted-foreground">
         You are reading the docs for 1.x, the Solid 1 line, which gets bug and security fixes only.{' '}
         <a
-          href={latestPage(location.pathname)}
+          href={latestPage(sitePath(location.pathname))}
           class="font-medium whitespace-nowrap text-foreground underline"
         >
           This page for Solid 2 (2.x) →
