@@ -8,7 +8,7 @@ import { CodeBlock } from '~/components/CodeBlock'
 import { BrandIcon } from '~/components/Icons'
 import { PageMeta } from '~/components/PageMeta'
 import { breadcrumbs, type Crumb, StructuredData } from '~/components/StructuredData'
-import { DOC_PAGES, DOCS, type DocPage, markdownPath, neighbors } from '~/docs'
+import { DOC_PAGES, DOCS, type DocPage, markdownPath, neighbors, V1_SITE } from '~/docs'
 import { REPO } from '~/links'
 import { MDXProvider } from '~/mdx'
 import type { Heading } from '../../../toc'
@@ -259,8 +259,11 @@ function DocsMenu(props: {
 
 /** A link in a page; one to a site `brands.ts` knows (GitHub, npm, StackBlitz, ...) leads with its mark. */
 function DocLink(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  // the 1.x docs share this origin but are another app, so the router must not take the click
+  const v1 = () =>
+    typeof props.href === 'string' && props.href.startsWith(`${__SP_SITE__}${V1_SITE}/`)
   return (
-    <a {...props}>
+    <a {...props} rel={v1() ? 'external' : props.rel}>
       <Show when={typeof props.href === 'string' && markOf(props.href)}>
         {(mark) => <BrandIcon path={mark()} size={13} class="mr-1 inline-block align-[-0.1em]" />}
       </Show>

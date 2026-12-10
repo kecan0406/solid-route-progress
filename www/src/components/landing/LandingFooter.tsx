@@ -33,8 +33,8 @@ const COLUMNS: {
       { label: 'Showcase', href: '/showcase' },
       { label: 'GitHub', href: REPO, mark: MARKS.github },
       { label: 'npm', href: NPM, mark: MARKS.npm },
-      { label: '1.x docs ↗', href: `${V1_SITE}/docs` },
-      // a file, not a route: `rel="external"` keeps the router's hands off it
+      // a separate app and a file, not routes: `rel="external"` keeps the router's hands off them
+      { label: '1.x docs', href: `${V1_SITE}/docs`, external: true },
       { label: 'llms.txt', href: '/llms.txt', external: true },
     ],
   },

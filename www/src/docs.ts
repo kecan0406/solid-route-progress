@@ -87,8 +87,11 @@ export const DOC_PAGES: DocPage[] = DOCS.flatMap((group) => group.pages)
 /** The Markdown copy of a page: `/docs` → `/docs.md`, `/docs/styling` → `/docs/styling.md`. */
 export const markdownPath = (href: string) => `${href}.md`
 
-/** The 1.x line's docs site, for Solid 1 apps (SolidStart ones included). */
-export const V1_SITE = 'https://solid-route-progress-v1.vercel.app'
+/**
+ * The 1.x line's docs, for Solid 1 apps (SolidStart ones included): a separate app this origin
+ * proxies (`vite.config.ts`), so links to it need `rel="external"` to leave the router.
+ */
+export const V1_SITE = '/v1'
 
 /** The 1.x twin of a page on this site: the same path for the pages both sites have, else its home. */
 export const v1Page = (pathname: string) => {

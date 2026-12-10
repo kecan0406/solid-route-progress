@@ -45,7 +45,7 @@ It needs Solid 2: `solid-js` and `@solidjs/web` 2.0 or later, and `@solidjs/rout
 | Your app                     | Install                  | Docs                                                   | Support                     |
 | ---------------------------- | ------------------------ | ------------------------------------------------------ | --------------------------- |
 | Solid 2                      | `solid-route-progress`   | [2.x](https://solid-route-progress.vercel.app/docs)    | features and fixes          |
-| Solid 1, SolidStart included | `solid-route-progress@1` | [1.x](https://solid-route-progress-v1.vercel.app/docs) | bug and security fixes only |
+| Solid 1, SolidStart included | `solid-route-progress@1` | [1.x](https://solid-route-progress.vercel.app/v1/docs) | bug and security fixes only |
 
 ## Usage
 
